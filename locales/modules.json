@@ -89,6 +89,51 @@
     "desc_es": "Muestra una lista de los módulos actualmente activos en pantalla.",
     "category": "Visual Modules"
   },
+  "tracers": {
+    "title": "Tracers",
+    "desc_en": "Draw tracer lines from your crosshair/position to nearby players.",
+    "desc_ja": "視点から周囲のプレイヤーへ追跡線を描画し、位置を把握しやすくします。",
+    "desc_ru": "Рисует линии трассировки от вашего взгляда к ближайшим игрокам.",
+    "desc_uk": "Малює лінії трасування від вашого погляду до найближчих гравців.",
+    "desc_es": "Dibuja líneas de trazado desde tu posición hacia los jugadores cercanos.",
+    "category": "Visual Modules"
+  },
+  "chinahat": {
+    "title": "China Hat",
+    "desc_en": "Renders a stylish cone hat on top of your character's head.",
+    "desc_ja": "自キャラクターの頭上に円錐状の笠（チャイナハット）を装飾描画します。",
+    "desc_ru": "Отображает стильную коническую шляпу над головой персонажа.",
+    "desc_uk": "Відображає стильну конічну шапку над головою персонажа.",
+    "desc_es": "Muestra un sombrero cónico decorativo sobre la cabeza del personaje.",
+    "category": "Visual Modules"
+  },
+  "playertrail": {
+    "title": "Player Trail",
+    "desc_en": "Draws movement trail lines following behind your character.",
+    "desc_ja": "自キャラクターの移動に合わせて足元や軌跡にトレイル線を描画します。",
+    "desc_ru": "Рисует шлейф линий движения за вашим персонажем.",
+    "desc_uk": "Малює шлейф ліній руху за вашим персонажем.",
+    "desc_es": "Dibuja líneas de estela de movimiento detrás de tu personaje.",
+    "category": "Visual Modules"
+  },
+  "hitparticles": {
+    "title": "Hit Particles",
+    "desc_en": "Spawns customizable particle effects when you hit entities.",
+    "desc_ja": "攻撃ヒット時に追加のパーティクルエフェクトを発生させます。",
+    "desc_ru": "Создает эффекты частиц при успешном ударе по сущностям.",
+    "desc_uk": "Створює ефекти часток при успішному ударі по сутностях.",
+    "desc_es": "Genera efectos de partículas personalizables al golpear entidades.",
+    "category": "Visual Modules"
+  },
+  "antiblindness": {
+    "title": "Anti Blindness",
+    "desc_en": "Disables blindness, darkness, and other visual impairing status effects.",
+    "desc_ja": "盲目や暗闇などの視覚妨害エフェクトを無効化します。",
+    "desc_ru": "Отключает эффекты слепоты, темноты и другие ухудшения зрения.",
+    "desc_uk": "Вимикає ефекти сліпоти, темряви та інші погіршення зору.",
+    "desc_es": "Desactiva los efectos de ceguera, oscuridad y otras alteraciones visuales.",
+    "category": "Visual Modules"
+  },
   "reach": {
     "title": "Reach (Randomizer Support)",
     "desc_en": "Extends melee attack distance.",
@@ -179,6 +224,42 @@
     "desc_es": "Macro automatizado para cargar el arco.",
     "category": "Combat Modules"
   },
+  "ghosthand": {
+    "title": "Ghost Hand",
+    "desc_en": "Allows you to interact and attack entities through blocks and obstacles.",
+    "desc_ja": "ブロックや障害物をすり抜けて、その向こうのエンティティを直接攻撃できます。",
+    "desc_ru": "Позволяет атаковать сущностей сквозь блоки и препятствия.",
+    "desc_uk": "Дозволяє атакувати сутностей крізь блоки та перешкоди.",
+    "desc_es": "Te permite interactuar y atacar entidades a través de bloques y obstáculos.",
+    "category": "Combat Modules"
+  },
+  "automace": {
+    "title": "Auto Mace",
+    "desc_en": "Automatically equips a mace and performs smash attacks upon falling from height.",
+    "desc_ja": "落下時に自動でメイスに持ち替え、スマッシュ攻撃を実行します。",
+    "desc_ru": "Автоматически берет булаву и наносит сокрушительный удар при падении.",
+    "desc_uk": "Автоматично бере булаву та завдає нищівного удару при падінні.",
+    "desc_es": "Equipa automáticamente una maza y realiza ataques demoledores al caer.",
+    "category": "Combat Modules"
+  },
+  "pearlaimbot": {
+    "title": "Pearl Aimbot",
+    "desc_en": "Automatically snaps your camera to the nearest enemy upon teleporting with an ender pearl.",
+    "desc_ja": "エンダーパールでテレポートした瞬間に、最寄りの敵へ視線を自動スナップします。",
+    "desc_ru": "Автоматически наводит камеру на ближайшего врага при телепортации жемчугом Края.",
+    "desc_uk": "Автоматично наводить камеру на найближчого ворога під час телепортації перлиною Енду.",
+    "desc_es": "Apunta automáticamente la cámara al enemigo más cercano al teletransportarte con perla.",
+    "category": "Combat Modules"
+  },
+  "friends": {
+    "title": "Friends",
+    "desc_en": "Manages a friends whitelist to prevent combat modules from targeting allies.",
+    "desc_ja": "フレンドリストを管理し、戦闘モジュールのターゲットから味方を除外します。",
+    "desc_ru": "Управляет белым списком друзей, чтобы боевые модули не атаковали союзников.",
+    "desc_uk": "Керує білим списком друзів, щоб бойові модулі не атакували союзників.",
+    "desc_es": "Administra una lista de amigos para evitar que los módulos de combate ataquen aliados.",
+    "category": "Combat Modules"
+  },
   "togglesprint": {
     "title": "Toggle Sprint",
     "desc_en": "Sprint without holding the sprint key.",
@@ -242,13 +323,40 @@
     "desc_es": "Elimina la ralentización al consumir objetos, usar armas o caminar en terreno lento.",
     "category": "Movement Modules"
   },
+  "nojumpdelay": {
+    "title": "No Jump Delay",
+    "desc_en": "Removes the jump cooldown delay, enabling instant and seamless consecutive jumps.",
+    "desc_ja": "ジャンプ時の遅延クールダウンをなくし、滑らかな連続ジャンプを可能にします。",
+    "desc_ru": "Убирает задержку между прыжками для плавного банихопа.",
+    "desc_uk": "Прибирає затримку між стрибками для плавного баніхопу.",
+    "desc_es": "Elimina el retardo entre saltos permitiendo saltos consecutivos instantáneos.",
+    "category": "Movement Modules"
+  },
+  "airjump": {
+    "title": "Air Jump",
+    "desc_en": "Allows you to perform infinite jumps while mid-air as if standing on ground.",
+    "desc_ja": "足場がない空中でも地面にいるかのように何度でもジャンプできます。",
+    "desc_ru": "Позволяет бесконечно прыгать в воздухе, словно под ногами земля.",
+    "desc_uk": "Дозволяє нескінченно стрибати у повітрі, немов під ногами земля.",
+    "desc_es": "Permite realizar saltos infinitos en el aire como si estuvieras en el suelo.",
+    "category": "Movement Modules"
+  },
+  "autostap": {
+    "title": "Auto Stap",
+    "desc_en": "Automatically adjusts your movement to maintain an optimal combat spacing from the target.",
+    "desc_ja": "敵との最適な間合い・戦闘距離を保つよう自動でステップ移動します。",
+    "desc_ru": "Автоматически удерживает оптимальную дистанцию до противника в бою.",
+    "desc_uk": "Автоматично утримує оптимальну дистанцію до супротивника в бою.",
+    "desc_es": "Ajusta automáticamente tu movimiento para mantener la distancia óptima con el objetivo.",
+    "category": "Movement Modules"
+  },
   "guisettings": {
     "title": "GUI Settings",
-    "desc_en": "Customize the look of Torio-Client with full RGB accent color control, Light Mode / Dark Mode toggles, and reset capabilities.",
-    "desc_ja": "RGBカラー指定、ライト/ダークモード切替など Torio-Client の見た目をカスタマイズできます。",
-    "desc_ru": "Настройка внешнего вида Torio-Client: RGB-цвета, светлая/тёмная тема.",
-    "desc_uk": "Налаштування зовнішнього вигляду Torio-Client: RGB-кольори, світла/темна тема.",
-    "desc_es": "Personaliza la apariencia de Torio-Client: colores RGB, modo claro/oscuro.",
+    "desc_en": "Customize the look of Torio-Client with full RGB accent color control, Glass Mode / Dark Mode toggles, and reset capabilities.",
+    "desc_ja": "RGBカラー指定、ガラス/ダークモード切替など Torio-Client の見た目をカスタマイズできます。",
+    "desc_ru": "Настройка внешнего вида Torio-Client: RGB-цвета, стеклянная/тёмная тема.",
+    "desc_uk": "Налаштування зовнішнього вигляду Torio-Client: RGB-кольори, скляна/темна тема.",
+    "desc_es": "Personaliza la apariencia de Torio-Client: colores RGB, modo cristal/oscuro.",
     "category": "Utility & Settings"
   },
   "ingameoverlay": {
@@ -339,6 +447,24 @@
     "desc_ru": "Автоматический макрос вращения на 360°. Поддерживает вращение вправо, влево и поочередно.",
     "desc_uk": "Автоматичний макрос обертання на 360°. Підтримує обертання вправо, вліво та по черзі.",
     "desc_es": "Macro automatizado de giro en 360°. Soporta giro a la derecha, izquierda y alternado.",
+    "category": "Utility & Settings"
+  },
+  "processdisguise": {
+    "title": "Process Disguise",
+    "desc_en": "Masks and disguises the client's process name for stealth and privacy.",
+    "desc_ja": "クライアントのプロセス名を偽装し、外部検出やタスクマネージャーでの視認を防ぎます。",
+    "desc_ru": "Маскирует имя процесса клиента для скрытности и безопасности.",
+    "desc_uk": "Маскує назву процесу клієнта для скритності та безпеки.",
+    "desc_es": "Disfraza el nombre del proceso del cliente para mayor privacidad y sigilo.",
+    "category": "Utility & Settings"
+  },
+  "mediaoverlay": {
+    "title": "Media Overlay",
+    "desc_en": "Displays Spotify and system media playback info (title, artist) directly on your HUD overlay.",
+    "desc_ja": "Spotify などのメディア再生情報（曲名・アーティスト）を HUD 上にオーバーレイ表示します。",
+    "desc_ru": "Отображает информацию о текущем треке Spotify/системных медиа прямо в HUD.",
+    "desc_uk": "Відображає інформацію про поточний трек Spotify/системних медіа прямо в HUD.",
+    "desc_es": "Muestra información de reproducción de Spotify y medios directamente en tu HUD.",
     "category": "Utility & Settings"
   }
 }

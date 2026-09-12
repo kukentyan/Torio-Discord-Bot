@@ -247,7 +247,7 @@ class ClientInfoCog(commands.Cog):
         )
         embed.add_field(
             name=t.get("field", "Supported Bedrock Versions"),
-            value="26.0, 26.1, 26.2, 26.3, 26.10, 26.11, 26.12, 26.13, 26.20, 26.21, 26.30, 26.31, 26.32, 26.33, 26.40, 26.42",
+            value="26.20, 26.21, 26.30, 26.31, 26.32, 26.33, 26.40, 26.42, 26.43, 26.44, 26.45",
             inline=False
         )
 
