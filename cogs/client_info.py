@@ -89,10 +89,11 @@ class CategorySelect(discord.ui.Select):
         modules_text = ", ".join(category_modules)
 
         embed = discord.Embed(
-            title=f"Torio Client — {selected_category}",
+            title=f"Torio Client — {selected_category} ({len(category_modules)})",
             description=f"{t.get('available_mods', '**Available Modules:**')}\n{modules_text}\n\n{t.get('select_below', '')}",
             color=0x5865F2
         )
+        embed.set_footer(text=f"Torio Client • Total {len(modules)} Modules ({len(category_modules)} in this category)")
 
         self.view.clear_items()
         self.view.add_item(CategorySelect(locale))
@@ -135,16 +136,34 @@ class FeatureView(discord.ui.View):
         return True
 
 
+CATEGORIES = [
+    "Visual Modules",
+    "Combat Modules",
+    "Movement Modules",
+    "Utility & Settings",
+]
+
+
 async def feature_autocomplete(
     interaction: discord.Interaction,
     current: str,
 ) -> list[app_commands.Choice[str]]:
     choices = []
     modules = get_modules()
+
+    # Check if category was selected in the interaction options
+    selected_category = None
+    if interaction.namespace:
+        selected_category = getattr(interaction.namespace, "category", None)
+
     for key, info in modules.items():
+        if selected_category and info.get("category") != selected_category:
+            continue
+
         title = info["title"].replace("*", "")
-        if current.lower() in key or current.lower() in title.lower():
-            choices.append(app_commands.Choice(name=title, value=key))
+        if not current or current.lower() in key or current.lower() in title.lower():
+            choices.append(app_commands.Choice(name=f"{title} ({info['category'].split()[0]})" if not selected_category else title, value=key))
+
     return choices[:25]
 
 
@@ -162,28 +181,51 @@ class ClientInfoCog(commands.Cog):
         t = get_text("features", locale)
         modules = get_modules()
 
+        visual_list = [m["title"].replace("*", "") for m in modules.values() if m["category"] == "Visual Modules"]
+        combat_list = [m["title"].replace("*", "") for m in modules.values() if m["category"] == "Combat Modules"]
+        movement_list = [m["title"].replace("*", "") for m in modules.values() if m["category"] == "Movement Modules"]
+        utility_list = [m["title"].replace("*", "") for m in modules.values() if m["category"] == "Utility & Settings"]
+
+        total_count = len(modules)
+        desc_text = t.get("description", "")
+        if desc_text:
+            desc_text = f"**Total: {total_count} Modules**\n\n{desc_text}"
+        else:
+            desc_text = f"**Total: {total_count} Modules**"
+
         embed = discord.Embed(
             title=t.get("title", "Torio Client — Features"),
-            description=t.get("description", ""),
+            description=desc_text,
             color=0x5865F2
         )
 
-        visuals = ", ".join([m["title"].replace("*", "") for m in modules.values() if m["category"] == "Visual Modules"])
-        combats = ", ".join([m["title"].replace("*", "") for m in modules.values() if m["category"] == "Combat Modules"])
-        movements = ", ".join([m["title"].replace("*", "") for m in modules.values() if m["category"] == "Movement Modules"])
-        utilities = ", ".join([m["title"].replace("*", "") for m in modules.values() if m["category"] == "Utility & Settings"])
+        visual_header = f"{t.get('cat_visual', 'Visual Modules')} ({len(visual_list)})"
+        combat_header = f"{t.get('cat_combat', 'Combat Modules')} ({len(combat_list)})"
+        movement_header = f"{t.get('cat_movement', 'Movement Modules')} ({len(movement_list)})"
+        utility_header = f"{t.get('cat_utility', 'Utility & Settings')} ({len(utility_list)})"
 
-        embed.add_field(name=t.get("cat_visual", "Visual Modules"), value=visuals, inline=False)
-        embed.add_field(name=t.get("cat_combat", "Combat Modules"), value=combats, inline=False)
-        embed.add_field(name=t.get("cat_movement", "Movement Modules"), value=movements, inline=False)
-        embed.add_field(name=t.get("cat_utility", "Utility & Settings"), value=utilities, inline=False)
+        embed.add_field(name=visual_header, value=", ".join(visual_list), inline=False)
+        embed.add_field(name=combat_header, value=", ".join(combat_list), inline=False)
+        embed.add_field(name=movement_header, value=", ".join(movement_list), inline=False)
+        embed.add_field(name=utility_header, value=", ".join(utility_list), inline=False)
+        embed.set_footer(text=f"Torio Client • {total_count} Modules Available")
 
         await ctx.send(embed=embed, view=FeatureView(ctx.author.id, locale=locale))
 
     @commands.hybrid_command(name="feature", description="Search details for a specific module of Torio Client")
     @app_commands.guilds(discord.Object(id=GUILD_ID))
+    @app_commands.describe(
+        category="Filter by module category (optional)",
+        module="The module to view details for"
+    )
+    @app_commands.choices(category=[
+        app_commands.Choice(name="Visual Modules", value="Visual Modules"),
+        app_commands.Choice(name="Combat Modules", value="Combat Modules"),
+        app_commands.Choice(name="Movement Modules", value="Movement Modules"),
+        app_commands.Choice(name="Utility & Settings", value="Utility & Settings"),
+    ])
     @app_commands.autocomplete(module=feature_autocomplete)
-    async def feature(self, ctx: commands.Context, module: str):
+    async def feature(self, ctx: commands.Context, module: str, category: str | None = None):
         locale = get_user_locale(ctx)
         modules = get_modules()
         module_key = module.lower().replace(" ", "")
@@ -191,6 +233,8 @@ class ClientInfoCog(commands.Cog):
 
         if not info:
             for key, val in modules.items():
+                if category and val.get("category") != category:
+                    continue
                 if module_key in key or module_key in val["title"].lower():
                     info = val
                     break
@@ -211,7 +255,7 @@ class ClientInfoCog(commands.Cog):
             description=desc,
             color=0x5865F2
         )
-        embed.set_footer(text=info["category"])
+        embed.set_footer(text=f"{info['category']} • Total {len(modules)} Modules")
         await ctx.send(embed=embed)
 
     @commands.hybrid_command(name="download", description="Get the download link for the Torio Client")
