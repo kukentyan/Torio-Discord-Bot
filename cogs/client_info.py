@@ -151,7 +151,7 @@ async def feature_autocomplete(
     choices = []
     modules = get_modules()
 
-    # Check if category was selected in the interaction options
+    # Category is a required argument, retrieve it from the interaction namespace
     selected_category = None
     if interaction.namespace:
         selected_category = getattr(interaction.namespace, "category", None)
@@ -162,7 +162,7 @@ async def feature_autocomplete(
 
         title = info["title"].replace("*", "")
         if not current or current.lower() in key or current.lower() in title.lower():
-            choices.append(app_commands.Choice(name=f"{title} ({info['category'].split()[0]})" if not selected_category else title, value=key))
+            choices.append(app_commands.Choice(name=title, value=key))
 
     return choices[:25]
 
@@ -215,7 +215,7 @@ class ClientInfoCog(commands.Cog):
     @commands.hybrid_command(name="feature", description="Search details for a specific module of Torio Client")
     @app_commands.guilds(discord.Object(id=GUILD_ID))
     @app_commands.describe(
-        category="Filter by module category (optional)",
+        category="The module category to choose from",
         module="The module to view details for"
     )
     @app_commands.choices(category=[
@@ -225,7 +225,7 @@ class ClientInfoCog(commands.Cog):
         app_commands.Choice(name="Utility & Settings", value="Utility & Settings"),
     ])
     @app_commands.autocomplete(module=feature_autocomplete)
-    async def feature(self, ctx: commands.Context, module: str, category: str | None = None):
+    async def feature(self, ctx: commands.Context, category: str, module: str):
         locale = get_user_locale(ctx)
         modules = get_modules()
         module_key = module.lower().replace(" ", "")
