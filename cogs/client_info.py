@@ -8,26 +8,46 @@ from utils.i18n import get_user_locale, get_text, get_modules
 GUILD_ID = os.getenv("GUILD_ID")
 TORIOLOGO = os.getenv("TORIOLOGO", "")
 
+# Keep in sync with MinecraftVersionDetector.SupportedVersions in the client
+SUPPORTED_VERSIONS = [
+    "26.30", "26.31", "26.32", "26.33",
+    "26.40", "26.42", "26.44", "26.45",
+    "26.50", "26.51", "26.52",
+    "26.60",
+]
+
+
+# Discord allows at most 25 options per select menu
+SELECT_LIMIT = 25
+
+
+def category_keys(category):
+    return [key for key, info in get_modules().items() if info["category"] == category]
+
 
 class CategoryModuleSelect(discord.ui.Select):
-    def __init__(self, category="Visual Modules", locale="en"):
+    def __init__(self, category="Visual Modules", locale="en", keys=None, row=1):
         self.category = category
         self.user_locale = locale
         modules = get_modules()
+        if keys is None:
+            keys = category_keys(category)[:SELECT_LIMIT]
         options = []
-        for key, info in modules.items():
-            if info["category"] == category:
-                label = info["title"].replace("*", "")
-                options.append(
-                    discord.SelectOption(
-                        label=label[:100],
-                        description=category[:100],
-                        value=key
-                    )
+        for key in keys:
+            info = modules[key]
+            label = info["title"].replace("*", "")
+            options.append(
+                discord.SelectOption(
+                    label=label[:100],
+                    description=category[:100],
+                    value=key
                 )
+            )
         t = get_text("features", locale)
         ph = t.get("mod_select_ph", "Select a module...")
-        super().__init__(placeholder=ph, options=options, row=1)
+        if len(category_keys(category)) > SELECT_LIMIT:
+            ph = f"{ph[:120]} ({options[0].label[:1]}–{options[-1].label[:1]})"
+        super().__init__(placeholder=ph, options=options, row=row)
 
     async def callback(self, interaction: discord.Interaction):
         selected = self.values[0]
@@ -54,22 +74,22 @@ class CategorySelect(discord.ui.Select):
         options = [
             discord.SelectOption(
                 label=t.get("cat_visual", "Visual Modules"),
-                description="Fullbright, Zoom, ESP, TrueSight, etc.",
+                description="ESP, NameTag, Chams, Radar, Zoom, etc.",
                 value="Visual Modules"
             ),
             discord.SelectOption(
                 label=t.get("cat_combat", "Combat Modules"),
-                description="Reach, AutoClicker, Hitbox, Aim Assist, etc.",
+                description="Reach, Auto Clicker, Silent Aura, Auto Crystal, etc.",
                 value="Combat Modules"
             ),
             discord.SelectOption(
                 label=t.get("cat_movement", "Movement Modules"),
-                description="Toggle Sprint, Velocity, Lag Switch, etc.",
+                description="Velocity, Clutch, W-Tap, Timer, etc.",
                 value="Movement Modules"
             ),
             discord.SelectOption(
                 label=t.get("cat_utility", "Utility & Settings"),
-                description="GUI Settings, Ingame Overlay, FakeLag, etc.",
+                description="Client Settings, Blink, Ore Miner, Self Destruct, etc.",
                 value="Utility & Settings"
             ),
         ]
@@ -97,9 +117,15 @@ class CategorySelect(discord.ui.Select):
 
         self.view.clear_items()
         self.view.add_item(CategorySelect(locale))
-        self.view.add_item(CategoryModuleSelect(selected_category, locale))
+        add_module_selects(self.view, selected_category, locale)
 
         await interaction.response.edit_message(embed=embed, view=self.view)
+
+
+def add_module_selects(view, category, locale):
+    keys = category_keys(category)
+    for i in range(0, len(keys), SELECT_LIMIT):
+        view.add_item(CategoryModuleSelect(category, locale, keys[i:i + SELECT_LIMIT], row=1 + i // SELECT_LIMIT))
 
 
 class FeatureView(discord.ui.View):
@@ -109,7 +135,7 @@ class FeatureView(discord.ui.View):
         self.cooldowns = {}
 
         self.add_item(CategorySelect(locale))
-        self.add_item(CategoryModuleSelect(current_category, locale))
+        add_module_selects(self, current_category, locale)
 
     async def interaction_check(self, interaction: discord.Interaction) -> bool:
         locale = get_user_locale(interaction)
@@ -291,7 +317,7 @@ class ClientInfoCog(commands.Cog):
         )
         embed.add_field(
             name=t.get("field", "Supported Bedrock Versions"),
-            value="26.20, 26.21, 26.30, 26.31, 26.32, 26.33, 26.40, 26.42, 26.43, 26.44, 26.45",
+            value=", ".join(SUPPORTED_VERSIONS),
             inline=False
         )
 

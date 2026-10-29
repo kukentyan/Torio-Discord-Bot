@@ -13,7 +13,7 @@ class WebsiteView(discord.ui.View):
         super().__init__()
         self.add_item(discord.ui.Button(
             label=button_label,
-            url="https://uncle-awrt.github.io/Torio-Client-Website/",
+            url="https://torioghost.net/",
             style=discord.ButtonStyle.link
         ))
 
@@ -124,7 +124,7 @@ class GeneralCog(commands.Cog):
         )
         embed.add_field(
             name="Official Website",
-            value="**[uncle-awrt.github.io/Torio-Client-Website](https://uncle-awrt.github.io/Torio-Client-Website/)**",
+            value="**[torioghost.net](https://torioghost.net/)**",
             inline=False
         )
         button_label = t.get("button", "Visit Website")
