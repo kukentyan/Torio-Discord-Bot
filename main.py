@@ -85,7 +85,10 @@ class TorioBot(commands.Bot):
             "cogs.role_panel",
             "cogs.vc_recruit",
             "cogs.translate",
-            "cogs.ticket"
+            "cogs.ticket",
+            "cogs.announce",
+            "cogs.giveaway",
+            "cogs.review"
         ]
         for cog in cogs:
             try:
@@ -172,7 +175,17 @@ async def on_app_command_error(
     elif isinstance(error, app_commands.CheckFailure):
         return
     else:
-        msg = "An error occurred while executing this command."
+        original = getattr(error, "original", error)
+        command = interaction.command.qualified_name if interaction.command else "?"
+        logging.getLogger("bot").error(
+            "Error in /%s (user %s, channel %s)", command, interaction.user, interaction.channel_id,
+            exc_info=(type(original), original, original.__traceback__),
+        )
+        if isinstance(original, discord.Forbidden):
+            msg = (f"The bot is missing a permission for /{command}: {original.text or 'Forbidden'}. "
+                   "Check the bot's role permissions (and channel overrides).")
+        else:
+            msg = f"An error occurred while executing /{command} ({type(original).__name__}: {original})"[:1900]
 
     try:
         if not interaction.response.is_done():
