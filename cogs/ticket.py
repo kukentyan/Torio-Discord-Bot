@@ -17,12 +17,23 @@ SETUP_CHANNEL_ID = 1544278267106951238
 CATEGORY_ID = 1544278553649225778
 OWNER_ROLE_ID = 1447409601107722372
 SMOD_ROLE_ID = 1475101566473080885
+VIP_ROLE_ID = 1482891071917785139
 
 OPEN_BUTTON_CUSTOM_ID = "ticket:open_button"
 CLOSE_BUTTON_CUSTOM_ID = "ticket:close_button"
 
 DATA_DIR = Path(__file__).parent.parent / "data"
 DATA_FILE = DATA_DIR / "ticket_channels.json"
+
+
+def is_vip(member: discord.Member) -> bool:
+    return any(role.id == VIP_ROLE_ID for role in member.roles)
+
+
+def can_open_ticket(member: discord.Member) -> bool:
+    is_owner = any(role.id == OWNER_ROLE_ID for role in member.roles)
+    is_booster = member.premium_since is not None
+    return is_owner or is_booster or is_vip(member)
 
 
 class TicketOpenView(discord.ui.View):
@@ -133,10 +144,9 @@ class Ticket(commands.Cog):
             )
             return
 
-        is_owner = any(role.id == OWNER_ROLE_ID for role in interaction.user.roles)
-        if interaction.user.premium_since is None and not is_owner:
+        if not can_open_ticket(interaction.user):
             await interaction.response.send_message(
-                "Private support is available to server boosters and Owners only.",
+                "Private support is available to server boosters, VIPs and Owners only.",
                 ephemeral=True,
             )
             return
@@ -252,8 +262,8 @@ class Ticket(commands.Cog):
         embed = discord.Embed(
             title="Private Support",
             description=(
-                "Server boosters can receive dedicated support here.\n\n"
-                "Only Server boosters can open one private support ticket.\n\n"
+                "Server boosters and VIPs can receive dedicated support here.\n\n"
+                "Only Server boosters and VIPs can open one private support ticket.\n\n"
                 "Owners and SMODs are here to provide friendly and thorough support."
             ),
             color=discord.Color.blurple(),
