@@ -8,14 +8,26 @@ GUILD_ID = os.getenv("GUILD_ID")
 SERVERBOOST = os.getenv("SERVERBOOST", "🚀")
 
 
-class WebsiteView(discord.ui.View):
-    def __init__(self, button_label: str):
+WEBSITE_URL = "https://torioghost.net/"
+SHOP_URL = "https://torioghost.net/shop"
+DOCS_URL = "https://torioghost.net/docs"
+
+
+class LinkView(discord.ui.View):
+    def __init__(self, button_label: str, url: str):
         super().__init__()
-        self.add_item(discord.ui.Button(
-            label=button_label,
-            url="https://torioghost.net/",
-            style=discord.ButtonStyle.link
-        ))
+        self.add_item(discord.ui.Button(label=button_label, url=url, style=discord.ButtonStyle.link))
+
+
+def link_embed(t: dict, default_title: str, default_desc: str, field_name: str, url: str) -> discord.Embed:
+    embed = discord.Embed(
+        title=t.get("title", default_title),
+        description=t.get("description", default_desc),
+        color=0x5865F2
+    )
+    label = url.removeprefix("https://").rstrip("/")
+    embed.add_field(name=field_name, value=f"**[{label}]({url})**", inline=False)
+    return embed
 
 
 class GeneralCog(commands.Cog):
@@ -114,21 +126,29 @@ class GeneralCog(commands.Cog):
     @commands.hybrid_command(name="website", description="Get the official website link for Torio Client")
     @app_commands.guilds(discord.Object(id=GUILD_ID))
     async def website(self, ctx: commands.Context):
-        locale = get_user_locale(ctx)
-        t = get_text("website", locale)
+        t = get_text("website", get_user_locale(ctx))
+        embed = link_embed(t, "Torio Client — Official Website",
+                           "Click the link below to visit the official Torio Client website.",
+                           "Official Website", WEBSITE_URL)
+        await ctx.send(embed=embed, view=LinkView(t.get("button", "Visit Website"), WEBSITE_URL))
 
-        embed = discord.Embed(
-            title=t.get("title", "Torio Client — Official Website"),
-            description=t.get("description", "Click the link below to visit the official Torio Client website."),
-            color=0x5865F2
-        )
-        embed.add_field(
-            name="Official Website",
-            value="**[torioghost.net](https://torioghost.net/)**",
-            inline=False
-        )
-        button_label = t.get("button", "Visit Website")
-        await ctx.send(embed=embed, view=WebsiteView(button_label))
+    @commands.hybrid_command(name="shop", description="Get the link to the Torio Client shop")
+    @app_commands.guilds(discord.Object(id=GUILD_ID))
+    async def shop(self, ctx: commands.Context):
+        t = get_text("shop", get_user_locale(ctx))
+        embed = link_embed(t, "Torio Client — Shop",
+                           "Visit the official shop from the link below.",
+                           "Shop", SHOP_URL)
+        await ctx.send(embed=embed, view=LinkView(t.get("button", "Open Shop"), SHOP_URL))
+
+    @commands.hybrid_command(name="docs", description="Get the link to the Torio Client documentation")
+    @app_commands.guilds(discord.Object(id=GUILD_ID))
+    async def docs(self, ctx: commands.Context):
+        t = get_text("docs", get_user_locale(ctx))
+        embed = link_embed(t, "Torio Client — Documentation",
+                           "Guides, setup and module documentation for Torio Client.",
+                           "Docs", DOCS_URL)
+        await ctx.send(embed=embed, view=LinkView(t.get("button", "Open Docs"), DOCS_URL))
 
     @commands.hybrid_command(name="rules", description="Display the official server rules")
     @app_commands.guilds(discord.Object(id=GUILD_ID))

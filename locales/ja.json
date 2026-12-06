@@ -6,15 +6,27 @@
     "cat_combat": "Combat Modules (コンバット)",
     "cat_movement": "Movement Modules (ムーブメント)",
     "cat_utility": "Utility & Settings (ユーティリティ & 設定)",
+    "cat_cosmetic": "Cosmetics (コスメ)",
     "cat_select_ph": "モジュールのカテゴリを選択...",
     "mod_select_ph": "詳細を見るモジュールを選択...",
     "available_mods": "**利用可能なモジュール:**",
-    "select_below": "下のドロップダウンからモジュールを選択して詳細を表示できます。"
+    "select_below": "下のドロップダウンからモジュールを選択して詳細を表示できます。",
+    "docs_button": "ドキュメントで見る"
   },
   "website": {
     "title": "Torio Client — 公式ウェブサイト",
     "description": "以下のリンクから Torio Client の公式ウェブサイトにアクセスできます。",
     "button": "ウェブサイトを見る"
+  },
+  "shop": {
+    "title": "Torio Client — ショップ",
+    "description": "以下のリンクから公式ショップにアクセスできます。",
+    "button": "ショップを開く"
+  },
+  "docs": {
+    "title": "Torio Client — ドキュメント",
+    "description": "Torio Client の使い方・導入方法・モジュール解説はこちら。",
+    "button": "ドキュメントを開く"
   },
   "rules": {
     "title": "Torio Client サーバー — 公式ルール",
@@ -25,12 +37,24 @@
   },
   "download": {
     "title": "Download Torio Client",
-    "description": "以下のリンクをクリックして、Torio Client の最新リリースをダウンロードしてください。"
+    "description": "以下のリンクをクリックして、Torio Client の最新リリースをダウンロードしてください。",
+    "latest": "最新バージョン",
+    "all_releases": "すべてのリリース",
+    "button": "ダウンロード"
   },
   "version": {
     "title": "Torio Client — バージョン情報",
     "description": "Torio Client がサポートしている Minecraft Bedrock バージョン一覧です。",
-    "field": "対応 Bedrock バージョン"
+    "field": "対応 Bedrock バージョン",
+    "client_field": "最新クライアントバージョン"
+  },
+  "changelog": {
+    "title": "Torio Client — 更新内容",
+    "prev": "前へ",
+    "next": "次へ",
+    "github_button": "GitHubで見る",
+    "unavailable": "GitHub に接続できませんでした。しばらくしてからもう一度お試しください。",
+    "not_found": "リリース `{version}` が見つかりません。"
   },
   "boosters": {
     "title": "Server Boosters",

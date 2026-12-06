@@ -6,7 +6,8 @@
     "desc_ru": "Задаёт своё время суток и дождь независимо от сервера. Видно только вам.",
     "desc_uk": "Задає свій час доби й дощ незалежно від сервера. Видно лише вам.",
     "desc_es": "Fija tu propia hora del día y lluvia, diga lo que diga el servidor. Solo tú lo ves.",
-    "category": "Visual Modules"
+    "category": "Visual Modules",
+    "docs": "visual/Ambience"
   },
   "antiblindness": {
     "title": "Anti Blindness",
@@ -15,7 +16,18 @@
     "desc_ru": "Не даёт эффекту Слепоты затемнять экран.",
     "desc_uk": "Не дає ефекту Сліпоти затемнювати екран.",
     "desc_es": "Evita que el efecto Ceguera oscurezca tu pantalla.",
-    "category": "Visual Modules"
+    "category": "Visual Modules",
+    "docs": "visual/AntiBlindness"
+  },
+  "armorhud": {
+    "title": "Armor HUD",
+    "desc_en": "Shows your armor's durability as a number, percent or bar, plus your held item and offhand, with their real icons.",
+    "desc_ja": "装備中の防具の耐久値を数値・％・バーで表示します。手持ちとオフハンドのアイテムも本物のアイコンで表示できます。",
+    "desc_ru": "Показывает прочность брони (число, процент или полоса), а также предмет в руке и во второй руке.",
+    "desc_uk": "Показує міцність броні (число, відсоток або смуга), а також предмет у руці та в другій руці.",
+    "desc_es": "Muestra la durabilidad de la armadura (número, porcentaje o barra) y los objetos en mano y mano secundaria.",
+    "category": "Visual Modules",
+    "docs": "visual/ArmorHUD"
   },
   "arraylist": {
     "title": "Array List",
@@ -24,7 +36,8 @@
     "desc_ru": "Показывает список активных модулей на экране, многие — с текущим значением.",
     "desc_uk": "Показує список активних модулів на екрані, багато — з поточним значенням.",
     "desc_es": "Muestra en pantalla la lista de módulos activos, muchos con su valor actual.",
-    "category": "Visual Modules"
+    "category": "Visual Modules",
+    "docs": "visual/ArrayList"
   },
   "behindyou": {
     "title": "BehindYou",
@@ -33,7 +46,8 @@
     "desc_ru": "Зажмите клавишу, чтобы посмотреть назад через переднюю камеру от третьего лица.",
     "desc_uk": "Затисніть клавішу, щоб подивитися назад через передню камеру від третьої особи.",
     "desc_es": "Mantén una tecla para mirar detrás de ti con la vista frontal en tercera persona.",
-    "category": "Visual Modules"
+    "category": "Visual Modules",
+    "docs": "visual/BehindYou"
   },
   "blockesp": {
     "title": "Block ESP",
@@ -42,16 +56,8 @@
     "desc_ru": "Подсвечивает ценные блоки (руды, спавнеры, кровати) сквозь стены.",
     "desc_uk": "Підсвічує цінні блоки (руди, спавнери, ліжка) крізь стіни.",
     "desc_es": "Dibuja cajas alrededor de bloques valiosos (menas, generadores, camas) a través de paredes.",
-    "category": "Visual Modules"
-  },
-  "chams": {
-    "title": "Chams",
-    "desc_en": "Draws other players' bodies through walls, following their real pose: arms swing, legs walk and they crouch when they sneak.",
-    "desc_ja": "ほかのプレイヤーの体を、実際のポーズのまま壁越しに描きます。腕を振ったり、歩いたり、スニークでかがんだりする動きもそのまま表示されます。",
-    "desc_ru": "Рисует тела игроков сквозь стены с их реальной позой.",
-    "desc_uk": "Малює тіла гравців крізь стіни з їхньою реальною позою.",
-    "desc_es": "Dibuja los cuerpos de los jugadores a través de paredes, siguiendo su pose real.",
-    "category": "Visual Modules"
+    "category": "Visual Modules",
+    "docs": "visual/BlockESP"
   },
   "coordinates": {
     "title": "Coordinates",
@@ -60,7 +66,8 @@
     "desc_ru": "Показывает встроенные координаты Minecraft, даже если в мире они отключены.",
     "desc_uk": "Показує вбудовані координати Minecraft, навіть якщо у світі їх вимкнено.",
     "desc_es": "Muestra las coordenadas propias de Minecraft aunque el mundo las tenga desactivadas.",
-    "category": "Visual Modules"
+    "category": "Visual Modules",
+    "docs": "visual/Coordinates"
   },
   "customwatermark": {
     "title": "Custom Watermark",
@@ -69,7 +76,8 @@
     "desc_ru": "Показывает ваш собственный текст на экране как водяной знак.",
     "desc_uk": "Показує ваш власний текст на екрані як водяний знак.",
     "desc_es": "Muestra tu propio texto en pantalla como marca de agua.",
-    "category": "Visual Modules"
+    "category": "Visual Modules",
+    "docs": "visual/CustomWatermark"
   },
   "duckoverlay": {
     "title": "Duck Overlay",
@@ -78,7 +86,8 @@
     "desc_ru": "Анимированная резиновая уточка, прыгающая по окну игры, как старая DVD-заставка.",
     "desc_uk": "Анімована гумова качечка, що стрибає вікном гри, як стара DVD-заставка.",
     "desc_es": "Un patito de goma animado que rebota por la ventana del juego, como el viejo salvapantallas del DVD.",
-    "category": "Visual Modules"
+    "category": "Visual Modules",
+    "docs": "visual/DuckOverlay"
   },
   "emote": {
     "title": "Emote",
@@ -87,16 +96,28 @@
     "desc_ru": "Колесо эмоций: помахать, танцевать, сесть, дэб и другое. Видно от третьего лица.",
     "desc_uk": "Колесо емоцій: помахати, танцювати, сісти, деб та інше. Видно від третьої особи.",
     "desc_es": "Una rueda de emotes: saludar, bailar, sentarse, dab y más. Se ve en tercera persona.",
-    "category": "Visual Modules"
+    "category": "Visual Modules",
+    "docs": "visual/Emote"
   },
   "esp": {
     "title": "ESP",
-    "desc_en": "Draws a box around other players so you can see them through walls.",
-    "desc_ja": "ほかのプレイヤーを箱で囲んで、壁越しでも見えるようにします。",
-    "desc_ru": "Рисует рамку вокруг других игроков, видимую сквозь стены.",
-    "desc_uk": "Малює рамку навколо інших гравців, видиму крізь стіни.",
-    "desc_es": "Dibuja una caja alrededor de otros jugadores para verlos a través de paredes.",
-    "category": "Visual Modules"
+    "desc_en": "Draws other players and entities so you can see them through walls. Modes: 2D Box, 3D Box, Duck, and Chams (Fill, Skeleton, Outline), which follow their real pose. Pick the targets: players, mobs, armor stands and more.",
+    "desc_ja": "他のプレイヤーやエンティティを壁越しに表示します。モードは 2D Box・3D Box・Duck と、実際のポーズに合わせて描く Chams（Fill / Skeleton / Outline）。対象はプレイヤー・Mob・防具立てなどから選べます。",
+    "desc_ru": "Показывает игроков и сущностей сквозь стены. Режимы: 2D/3D-рамка, Duck и Chams (Fill, Skeleton, Outline). Цели: игроки, мобы, стойки для брони и другое.",
+    "desc_uk": "Показує гравців і сутностей крізь стіни. Режими: 2D/3D-рамка, Duck і Chams (Fill, Skeleton, Outline). Цілі: гравці, моби, стійки для броні тощо.",
+    "desc_es": "Muestra jugadores y entidades a través de las paredes. Modos: caja 2D/3D, Duck y Chams (Fill, Skeleton, Outline). Objetivos: jugadores, mobs, soportes de armadura y más.",
+    "category": "Visual Modules",
+    "docs": "visual/ESP"
+  },
+  "freecam": {
+    "title": "Freecam",
+    "desc_en": "Lets you fly the camera freely to look around, while your character stays where it is.",
+    "desc_ja": "キャラクターをその場に残したまま、カメラだけを自由に飛ばして周りを見られます。",
+    "desc_ru": "Свободно летайте камерой, пока персонаж стоит на месте.",
+    "desc_uk": "Вільно літайте камерою, поки персонаж стоїть на місці.",
+    "desc_es": "Mueve la cámara libremente mientras tu personaje se queda quieto.",
+    "category": "Visual Modules",
+    "docs": "visual/Freecam"
   },
   "freelook": {
     "title": "FreeLook",
@@ -105,7 +126,8 @@
     "desc_ru": "Зажмите клавишу, чтобы свободно осматриваться от третьего лица, пока персонаж смотрит вперёд.",
     "desc_uk": "Затисніть клавішу, щоб вільно роззиратися від третьої особи, поки персонаж дивиться вперед.",
     "desc_es": "Mantén una tecla para mirar libremente en tercera persona mientras tu personaje sigue mirando al frente.",
-    "category": "Visual Modules"
+    "category": "Visual Modules",
+    "docs": "visual/FreeLook"
   },
   "fullbright": {
     "title": "Fullbright",
@@ -114,7 +136,8 @@
     "desc_ru": "Выкручивает яркость на максимум — пещеры, ночь и тени больше не тёмные.",
     "desc_uk": "Викручує яскравість на максимум — печери, ніч і тіні більше не темні.",
     "desc_es": "Sube el brillo al máximo: cuevas, noches y sombras dejan de estar oscuras.",
-    "category": "Visual Modules"
+    "category": "Visual Modules",
+    "docs": "visual/FullBright"
   },
   "hideseekhelper": {
     "title": "Hide & Seek Helper",
@@ -123,16 +146,38 @@
     "desc_ru": "Для мини-игр «Прятки»: подсвечивает блок, в который превратился прячущийся.",
     "desc_uk": "Для міні-ігор «Хованки»: підсвічує блок, на який перетворився той, хто ховається.",
     "desc_es": "Para minijuegos de escondite: marca el bloque en el que se ha convertido quien se esconde.",
-    "category": "Visual Modules"
+    "category": "Visual Modules",
+    "docs": "visual/HideAndSeekHelper"
   },
-  "hitparticles": {
-    "title": "Hit Particles",
-    "desc_en": "Adds a burst of particles where you hit a player or mob.",
-    "desc_ja": "プレイヤーやモブを攻撃した場所に、パーティクルを飛び散らせます。",
-    "desc_ru": "Добавляет вспышку частиц в месте удара по игроку или мобу.",
-    "desc_uk": "Додає спалах частинок у місці удару по гравцю або мобу.",
-    "desc_es": "Añade una explosión de partículas donde golpeas a un jugador o mob.",
-    "category": "Visual Modules"
+  "itemesp": {
+    "title": "Item ESP",
+    "desc_en": "Shows the name, icon and stack count of dropped items on the ground, with their distance, so you can find loot quickly.",
+    "desc_ja": "地面に落ちているアイテムの名前・アイコン・個数と距離を表示して、すぐに見つけられるようにします。",
+    "desc_ru": "Показывает название, иконку, количество и расстояние до выброшенных предметов.",
+    "desc_uk": "Показує назву, іконку, кількість і відстань до викинутих предметів.",
+    "desc_es": "Muestra el nombre, icono, cantidad y distancia de los objetos tirados en el suelo.",
+    "category": "Visual Modules",
+    "docs": "visual/ItemESP"
+  },
+  "keybindlist": {
+    "title": "Keybind List",
+    "desc_en": "Shows a list of your modules and the keys bound to them on screen, optionally only the active ones.",
+    "desc_ja": "モジュールと割り当てたキーの一覧を画面に表示します。オンのものだけに絞ることもできます。",
+    "desc_ru": "Показывает на экране модули и их клавиши (можно только активные).",
+    "desc_uk": "Показує на екрані модулі та їхні клавіші (можна лише активні).",
+    "desc_es": "Muestra en pantalla los módulos y sus teclas (opcionalmente solo los activos).",
+    "category": "Visual Modules",
+    "docs": "visual/KeybindList"
+  },
+  "keystrokes": {
+    "title": "Keystrokes",
+    "desc_en": "Shows your movement keys, mouse buttons, space bar and CPS on screen, lighting up as you press them.",
+    "desc_ja": "移動キー・マウスボタン・スペースキーと CPS を画面に表示し、押すと光ります。",
+    "desc_ru": "Показывает на экране клавиши движения, кнопки мыши, пробел и CPS.",
+    "desc_uk": "Показує на екрані клавіші руху, кнопки миші, пробіл і CPS.",
+    "desc_es": "Muestra en pantalla las teclas de movimiento, botones del ratón, espacio y CPS.",
+    "category": "Visual Modules",
+    "docs": "visual/Keystrokes"
   },
   "lookingblocks": {
     "title": "Looking Blocks",
@@ -141,7 +186,18 @@
     "desc_ru": "Обводит блок под прицелом цветом вашей темы.",
     "desc_uk": "Обводить блок під прицілом кольором вашої теми.",
     "desc_es": "Resalta el bloque bajo tu retícula con el color de tu tema.",
-    "category": "Visual Modules"
+    "category": "Visual Modules",
+    "docs": "visual/LookingBlocks"
+  },
+  "minimap": {
+    "title": "Minimap",
+    "desc_en": "A map or radar in a corner of the screen with the players around you, their heads and names. Map style shows the terrain from above, with Cave Mode for underground; Radar style shows players as dots that turn with your view.",
+    "desc_ja": "周りのプレイヤーを頭アイコンと名前つきで画面の隅に表示するマップ／レーダーです。Map スタイルは上から見た地形（地下用の Cave Mode あり）、Radar スタイルは視点に合わせて回る点で表示します。",
+    "desc_ru": "Карта или радар в углу экрана с игроками вокруг, их головами и никами. Стиль Map показывает местность сверху (есть Cave Mode), Radar — точки.",
+    "desc_uk": "Мапа або радар у куті екрана з гравцями навколо, їхніми головами й ніками. Стиль Map показує місцевість згори (є Cave Mode), Radar — точки.",
+    "desc_es": "Un mapa o radar en una esquina con los jugadores cercanos, sus cabezas y nombres. El estilo Map muestra el terreno desde arriba (con Cave Mode); Radar, puntos.",
+    "category": "Visual Modules",
+    "docs": "visual/Minimap"
   },
   "mongraalresolution": {
     "title": "Mongraal Resolution",
@@ -150,7 +206,27 @@
     "desc_ru": "Растягивает изображение по горизонтали или вертикали, как растянутое разрешение.",
     "desc_uk": "Розтягує зображення по горизонталі або вертикалі, як розтягнута роздільна здатність.",
     "desc_es": "Estira tu vista en horizontal o vertical, como jugar con resolución estirada.",
+    "category": "Visual Modules",
+    "docs": "visual/MongraalResolution"
+  },
+  "murdermystery": {
+    "title": "Murder Mystery",
+    "desc_en": "For Hive's Murder Mystery: marks the murderer (iron sword in hand) and the detective (bow in hand). NameTag and ESP colour them, and a notification names each one once. The sword everyone holds at the start of a round is ignored.",
+    "desc_ja": "Hive の Murder Mystery 用です。鉄の剣を持った殺人鬼と弓を持った探偵をマークし、NameTag と ESP で色分けして、通知で一度ずつ知らせます。ラウンド開始時に全員が持つ剣には反応しません。",
+    "desc_ru": "Для Murder Mystery на Hive: отмечает убийцу (железный меч) и детектива (лук), подсвечивает их в NameTag и ESP и сообщает уведомлением.",
+    "desc_uk": "Для Murder Mystery на Hive: позначає вбивцю (залізний меч) і детектива (лук), підсвічує їх у NameTag і ESP та повідомляє сповіщенням.",
+    "desc_es": "Para Murder Mystery de Hive: marca al asesino (espada de hierro) y al detective (arco), los colorea en NameTag y ESP y avisa con una notificación.",
     "category": "Visual Modules"
+  },
+  "namespoofer": {
+    "title": "Name Spoofer",
+    "desc_en": "Shows players under other names, on your screen only (for videos and streams): in NameTag, Target HUD, Player List and the game's own name tag. Add players in the list or with a key while looking at them. Nothing is sent to the server.",
+    "desc_ja": "プレイヤーを別の名前で表示します（動画・配信向け、自分の画面だけ）。NameTag・Target HUD・Player List・ゲーム本来のネームタグに反映されます。リストに追加するか、相手を見てキーを押して登録します。サーバーには何も送りません。",
+    "desc_ru": "Показывает игроков под другими именами только на вашем экране (для видео и стримов). На сервер ничего не отправляется.",
+    "desc_uk": "Показує гравців під іншими іменами лише на вашому екрані (для відео та стрімів). На сервер нічого не надсилається.",
+    "desc_es": "Muestra a los jugadores con otros nombres solo en tu pantalla (para vídeos y directos). No se envía nada al servidor.",
+    "category": "Visual Modules",
+    "docs": "visual/NameSpoofer"
   },
   "nametag": {
     "title": "NameTag",
@@ -159,7 +235,8 @@
     "desc_ru": "Чёткие ники над игроками сквозь стены, с дистанцией и, по желанию, предметом и бронёй.",
     "desc_uk": "Чіткі ніки над гравцями крізь стіни, з дистанцією та, за бажанням, предметом і бронею.",
     "desc_es": "Etiquetas de nombre claras sobre los jugadores a través de paredes, con distancia y, opcionalmente, objeto y armadura.",
-    "category": "Visual Modules"
+    "category": "Visual Modules",
+    "docs": "visual/NameTag"
   },
   "nocamreset": {
     "title": "No Cam Reset",
@@ -168,7 +245,8 @@
     "desc_ru": "Сохраняет направление взгляда при телепорте сервером (например, после жемчуга).",
     "desc_uk": "Зберігає напрямок погляду під час телепорту сервером (наприклад, після перлини).",
     "desc_es": "Mantiene tu vista cuando el servidor te teletransporta, por ejemplo al caer una perla.",
-    "category": "Visual Modules"
+    "category": "Visual Modules",
+    "docs": "visual/NoCamReset"
   },
   "notifications": {
     "title": "Notifications",
@@ -177,25 +255,18 @@
     "desc_ru": "Показывает всплывающее уведомление при включении/выключении модуля и сообщения модулей.",
     "desc_uk": "Показує спливне сповіщення під час увімкнення/вимкнення модуля та повідомлення модулів.",
     "desc_es": "Muestra un aviso al activar o desactivar un módulo y mensajes de los módulos.",
-    "category": "Visual Modules"
+    "category": "Visual Modules",
+    "docs": "visual/Notifications"
   },
-  "playertrail": {
-    "title": "Player Trail",
-    "desc_en": "Leaves a trail behind your character as you move. You see it in third person.",
-    "desc_ja": "動いた跡を、キャラクターの後ろに軌跡として残します。三人称視点で見えます。",
-    "desc_ru": "Оставляет след за персонажем при движении (видно от третьего лица).",
-    "desc_uk": "Залишає слід за персонажем під час руху (видно від третьої особи).",
-    "desc_es": "Deja una estela detrás de tu personaje al moverte (visible en tercera persona).",
-    "category": "Visual Modules"
-  },
-  "radar": {
-    "title": "Radar",
-    "desc_en": "A small minimap in a corner of the screen that shows the players around you as dots. It turns with your view, so \"up\" on the radar is always the way you are facing.",
-    "desc_ja": "画面の隅に小さなミニマップを出し、まわりのプレイヤーを点で表示します。視点に合わせて回るので、レーダーの「上」は常に自分が向いている方向です。",
-    "desc_ru": "Мини-карта в углу экрана с игроками вокруг в виде точек.",
-    "desc_uk": "Мінікарта в куті екрана з гравцями навколо у вигляді точок.",
-    "desc_es": "Un minimapa en una esquina que muestra a los jugadores cercanos como puntos.",
-    "category": "Visual Modules"
+  "playerlist": {
+    "title": "Player List",
+    "desc_en": "Hold a key to show a list of every loaded player around you.",
+    "desc_ja": "キーを押している間、周りに読み込まれている全プレイヤーの一覧を表示します。",
+    "desc_ru": "Пока зажата клавиша, показывает список всех загруженных игроков.",
+    "desc_uk": "Поки затиснута клавіша, показує список усіх завантажених гравців.",
+    "desc_es": "Mientras mantienes una tecla, muestra la lista de todos los jugadores cargados.",
+    "category": "Visual Modules",
+    "docs": "visual/PlayerList"
   },
   "storageesp": {
     "title": "Storage ESP",
@@ -204,7 +275,18 @@
     "desc_ru": "Подсвечивает сундуки, эндер-сундуки, бочки и шалкеры сквозь стены.",
     "desc_uk": "Підсвічує скрині, ендер-скрині, бочки та шалкери крізь стіни.",
     "desc_es": "Dibuja cajas alrededor de cofres, cofres de ender, barriles y shulkers a través de paredes.",
-    "category": "Visual Modules"
+    "category": "Visual Modules",
+    "docs": "visual/StorageESP"
+  },
+  "targethud": {
+    "title": "Target HUD",
+    "desc_en": "Shows the player you are fighting in a small panel: their face, distance and your combo count, with a flash or pop effect when you hit them.",
+    "desc_ja": "戦っている相手を小さなパネルに表示します。顔・距離・コンボ数が見え、攻撃が当たるとフラッシュやポップの演出が入ります。",
+    "desc_ru": "Панель с текущей целью: лицо, расстояние и счётчик комбо, с эффектом при попадании.",
+    "desc_uk": "Панель з поточною ціллю: обличчя, відстань і лічильник комбо, з ефектом при влучанні.",
+    "desc_es": "Un panel con tu objetivo actual: cara, distancia y contador de combo, con efecto al golpear.",
+    "category": "Visual Modules",
+    "docs": "visual/TargetHUD"
   },
   "tracers": {
     "title": "Tracers",
@@ -213,7 +295,18 @@
     "desc_ru": "Рисует линии к каждому игроку, даже сквозь стены.",
     "desc_uk": "Малює лінії до кожного гравця, навіть крізь стіни.",
     "desc_es": "Dibuja una línea hacia cada jugador, incluso a través de paredes.",
-    "category": "Visual Modules"
+    "category": "Visual Modules",
+    "docs": "visual/Tracers"
+  },
+  "trajectories": {
+    "title": "Trajectories",
+    "desc_en": "Shows where projectiles will land: ender pearls, arrows, tridents, potions and more, with the flight path and a ring on the block they hit. It can preview the item in your hand before you throw it.",
+    "desc_ja": "エンダーパール・矢・トライデント・ポーションなどの飛ぶ軌道と着地点を表示し、当たるブロックにリングを描きます。投げる前に手に持ったアイテムの軌道も確認できます。",
+    "desc_ru": "Показывает, куда упадут снаряды (жемчуг, стрелы, трезубцы, зелья), с траекторией и кольцом в точке попадания.",
+    "desc_uk": "Показує, куди впадуть снаряди (перли, стріли, тризубці, зілля), з траєкторією та кільцем у точці влучання.",
+    "desc_es": "Muestra dónde caerán los proyectiles (perlas, flechas, tridentes, pociones) con su trayectoria y un anillo en el bloque donde impactan.",
+    "category": "Visual Modules",
+    "docs": "visual/Trajectories"
   },
   "truesight": {
     "title": "TrueSight",
@@ -222,7 +315,8 @@
     "desc_ru": "Показывает невидимых игроков и мобов, как будто они видимы.",
     "desc_uk": "Показує невидимих гравців і мобів, ніби вони видимі.",
     "desc_es": "Muestra a jugadores y mobs invisibles como si no lo fueran.",
-    "category": "Visual Modules"
+    "category": "Visual Modules",
+    "docs": "visual/TrueSight"
   },
   "viewmodel": {
     "title": "ViewModel",
@@ -231,7 +325,8 @@
     "desc_ru": "Поза «блок-хит» в стиле Java 1.7: с зажатой ПКМ меч держится поперёк тела.",
     "desc_uk": "Поза «блок-хіт» у стилі Java 1.7: із затиснутою ПКМ меч тримається поперек тіла.",
     "desc_es": "Muestra la pose «block-hit» estilo Java 1.7: con clic derecho la espada se cruza ante el cuerpo.",
-    "category": "Visual Modules"
+    "category": "Visual Modules",
+    "docs": "visual/ViewModel"
   },
   "zoom": {
     "title": "Zoom",
@@ -240,7 +335,8 @@
     "desc_ru": "Зажмите клавишу для приближения, как в подзорную трубу. Колесо мыши меняет зум.",
     "desc_uk": "Затисніть клавішу для наближення, як у підзорну трубу. Коліщатко миші змінює зум.",
     "desc_es": "Mantén una tecla para hacer zoom como con un catalejo. Usa la rueda para ajustarlo.",
-    "category": "Visual Modules"
+    "category": "Visual Modules",
+    "docs": "visual/Zoom"
   },
   "aimassist": {
     "title": "Aim Assist",
@@ -249,7 +345,8 @@
     "desc_ru": "Плавно наводит прицел на ближайшего игрока рядом с перекрестием — движением мыши или поворотом камеры.",
     "desc_uk": "Плавно наводить приціл на найближчого гравця біля перехрестя — рухом миші або поворотом камери.",
     "desc_es": "Atrae suavemente tu mira hacia el jugador más cercano a tu retícula, moviendo el ratón o girando la cámara.",
-    "category": "Combat Modules"
+    "category": "Combat Modules",
+    "docs": "combat/AimAssist"
   },
   "anchormacro": {
     "title": "Anchor Macro",
@@ -258,7 +355,8 @@
     "desc_ru": "Заряжает и взрывает якорь возрождения сразу после установки. Может поставить светокамень между вами и якорем для защиты.",
     "desc_uk": "Заряджає та підриває якір відродження одразу після встановлення. Може поставити світлокамінь між вами та якорем для захисту.",
     "desc_es": "Carga y detona un ancla de reaparición en cuanto la colocas. Puede poner piedra luminosa entre tú y el ancla para protegerte.",
-    "category": "Combat Modules"
+    "category": "Combat Modules",
+    "docs": "combat/AnchorMacro"
   },
   "autobow": {
     "title": "Auto Bow",
@@ -267,7 +365,8 @@
     "desc_ru": "Стреляет из лука одной клавишей: берёт лук, натягивает, отпускает и возвращает слот.",
     "desc_uk": "Стріляє з лука однією клавішею: бере лук, натягує, відпускає та повертає слот.",
     "desc_es": "Dispara el arco con una tecla: cambia al arco, lo tensa, suelta y vuelve a tu ranura.",
-    "category": "Combat Modules"
+    "category": "Combat Modules",
+    "docs": "combat/AutoBow"
   },
   "autoclicker": {
     "title": "Auto Clicker",
@@ -276,7 +375,18 @@
     "desc_ru": "Кликает за вас с заданной скоростью, пока зажата клавиша. Левый и правый клик настраиваются отдельно.",
     "desc_uk": "Клікає за вас із заданою швидкістю, поки затиснута клавіша. Лівий і правий клік налаштовуються окремо.",
     "desc_es": "Hace clic por ti a ritmo constante mientras mantienes una tecla. Clic izquierdo y derecho se configuran por separado.",
-    "category": "Combat Modules"
+    "category": "Combat Modules",
+    "docs": "combat/AutoClicker"
+  },
+  "autocritical": {
+    "title": "Auto Critical",
+    "desc_en": "Times your hits so they land as critical hits while you fall. It can jump for you and only work while you are clicking.",
+    "desc_ja": "落下中に攻撃が当たるようタイミングを合わせ、クリティカルヒットにします。自動ジャンプや、クリック中だけ動かす設定もあります。",
+    "desc_ru": "Подгадывает удары так, чтобы они были критическими во время падения. Может прыгать за вас.",
+    "desc_uk": "Підлаштовує удари так, щоб вони були критичними під час падіння. Може стрибати за вас.",
+    "desc_es": "Sincroniza tus golpes para que sean críticos mientras caes. Puede saltar por ti.",
+    "category": "Combat Modules",
+    "docs": "combat/AutoCritical"
   },
   "autocrystal": {
     "title": "Auto Crystal",
@@ -285,7 +395,8 @@
     "desc_ru": "Быстро ставит и взрывает кристаллы Края, пока вы смотрите на обсидиан или бедрок.",
     "desc_uk": "Швидко ставить і підриває кристали Краю, поки ви дивитеся на обсидіан або бедрок.",
     "desc_es": "Coloca y detona Cristales del End en bucle rápido mientras miras obsidiana o roca madre.",
-    "category": "Combat Modules"
+    "category": "Combat Modules",
+    "docs": "combat/AutoCrystal"
   },
   "automace": {
     "title": "Auto Mace",
@@ -294,16 +405,28 @@
     "desc_ru": "При падении на врага берёт булаву и бьёт, чтобы получить бонус урона от падения, затем возвращает слот.",
     "desc_uk": "Під час падіння на ворога бере булаву та б'є, щоб отримати бонус шкоди від падіння, потім повертає слот.",
     "desc_es": "Al caer sobre un enemigo cambia a la maza y ataca para aprovechar el daño por caída; luego vuelve a tu ranura.",
-    "category": "Combat Modules"
+    "category": "Combat Modules",
+    "docs": "combat/AutoMace"
+  },
+  "autorod": {
+    "title": "Auto Rod",
+    "desc_en": "Keeps your combo going with a fishing rod: after you hit an enemy, it switches to the rod, casts it at them and switches back. With Min Distance it only casts once they are out of sword reach.",
+    "desc_ja": "釣り竿でコンボをつなげます。敵を殴ったあと釣り竿に持ち替えて相手に投げ、元に戻します。Min Distance を使うと剣が届かない距離になってから投げます。",
+    "desc_ru": "Продолжает комбо удочкой: после удара переключается на удочку, бросает её в цель и возвращается.",
+    "desc_uk": "Продовжує комбо вудкою: після удару перемикається на вудку, кидає її в ціль і повертається.",
+    "desc_es": "Mantiene el combo con la caña: tras golpear, cambia a la caña, la lanza al enemigo y vuelve.",
+    "category": "Combat Modules",
+    "docs": "combat/AutoRod"
   },
   "autothrow": {
     "title": "Auto Throw",
-    "desc_en": "Throws an ender pearl with one key press: it switches to the pearl, throws it and switches back. In combo mode it throws a wind charge right after the pearl.",
-    "desc_ja": "キーを 1 回押すだけでエンダーパールを投げます。パールに持ち替えて投げ、元のスロットに戻します。コンボモードでは、パールのすぐあとにウィンドチャージも投げます。",
-    "desc_ru": "Бросает эндер-жемчуг одной клавишей. В режиме комбо сразу после него бросает заряд ветра.",
-    "desc_uk": "Кидає ендер-перлину однією клавішею. У режимі комбо одразу після неї кидає заряд вітру.",
-    "desc_es": "Lanza una perla de ender con una tecla. En modo combo lanza una carga de viento justo después.",
-    "category": "Combat Modules"
+    "desc_en": "Throws an item with one key press: it switches to it, throws it and switches back. Pick ender pearls, wind charges, splash potions, snowballs, eggs or experience bottles; in Ender Pearl + Wind Charge mode it throws a wind charge right after the pearl.",
+    "desc_ja": "キー1つでアイテムを投げます。持ち替えて投げ、元のスロットに戻します。エンダーパール・ウィンドチャージ・スプラッシュポーション・雪玉・卵・経験値ボトルから選べ、パール＋ウィンドチャージのモードではパールの直後にウィンドチャージも投げます。",
+    "desc_ru": "Бросает предмет одной клавишей: жемчуг, заряды ветра, зелья, снежки, яйца или пузырьки опыта.",
+    "desc_uk": "Кидає предмет однією клавішею: перли, заряди вітру, зілля, сніжки, яйця або бульбашки досвіду.",
+    "desc_es": "Lanza un objeto con una tecla: perlas, cargas de viento, pociones, bolas de nieve, huevos o botellas de experiencia.",
+    "category": "Combat Modules",
+    "docs": "combat/AutoThrow"
   },
   "autototem": {
     "title": "Auto Totem",
@@ -312,7 +435,8 @@
     "desc_ru": "Кладёт новый тотем бессмертия во вторую руку, как только старый использован.",
     "desc_uk": "Кладе новий тотем безсмертя в другу руку, щойно старий використано.",
     "desc_es": "Pone un nuevo Tótem de la Inmortalidad en tu mano secundaria en cuanto se usa el anterior.",
-    "category": "Combat Modules"
+    "category": "Combat Modules",
+    "docs": "combat/AutoTotem"
   },
   "backtrack": {
     "title": "BackTrack",
@@ -321,7 +445,18 @@
     "desc_ru": "Показывает других игроков там, где они были мгновение назад, задерживая их обновления движения. По ним можно бить в этих позициях.",
     "desc_uk": "Показує інших гравців там, де вони були мить тому, затримуючи їхні оновлення руху. По них можна бити в цих позиціях.",
     "desc_es": "Muestra a los demás jugadores donde estaban hace un instante retrasando sus actualizaciones; puedes golpearlos en esas posiciones.",
-    "category": "Combat Modules"
+    "category": "Combat Modules",
+    "docs": "combat/BackTrack"
+  },
+  "bowaimbot": {
+    "title": "Bow Aimbot",
+    "desc_en": "Aims your drawn bow at the nearest target and predicts their movement. Silent mode turns only the rotation the server sees; Camera mode turns your view. It can also release the bow for you.",
+    "desc_ja": "引いた弓を一番近い相手に向け、動きを予測して狙います。Silent はサーバー側の向きだけ、Camera は視点ごと動かします。自動で矢を放つこともできます。",
+    "desc_ru": "Наводит натянутый лук на ближайшую цель с упреждением. Режимы Silent и Camera, есть авто-выстрел.",
+    "desc_uk": "Наводить натягнутий лук на найближчу ціль з упередженням. Режими Silent і Camera, є авто-постріл.",
+    "desc_es": "Apunta el arco tensado al objetivo más cercano con predicción. Modos Silent y Camera, con disparo automático.",
+    "category": "Combat Modules",
+    "docs": "combat/BowAimbot"
   },
   "doubleclicker": {
     "title": "Double Clicker",
@@ -330,7 +465,18 @@
     "desc_ru": "Превращает каждый ваш клик в два.",
     "desc_uk": "Перетворює кожен ваш клік на два.",
     "desc_es": "Convierte cada clic que haces en dos.",
-    "category": "Combat Modules"
+    "category": "Combat Modules",
+    "docs": "combat/DoubleClicker"
+  },
+  "friends": {
+    "title": "Friends",
+    "desc_en": "Mark players as friends with a key while looking at them. Combat modules such as Aim Assist, Silent Aura and Auto Mace leave friends alone, NameTag can show them in a friend colour, and you can get an alert when a friend is nearby.",
+    "desc_ja": "相手を見てキーを押すとフレンドに登録できます。Aim Assist・Silent Aura・Auto Mace などの戦闘モジュールはフレンドを狙わず、NameTag ではフレンド色で表示できます。近くにフレンドが来たときの通知もあります。",
+    "desc_ru": "Отмечайте игроков друзьями клавишей. Боевые модули их не трогают, NameTag выделяет цветом.",
+    "desc_uk": "Позначайте гравців друзями клавішею. Бойові модулі їх не чіпають, NameTag виділяє кольором.",
+    "desc_es": "Marca jugadores como amigos con una tecla. Los módulos de combate los ignoran y NameTag los colorea.",
+    "category": "Combat Modules",
+    "docs": "start/Friends"
   },
   "ghosthand": {
     "title": "Ghost Hand",
@@ -339,7 +485,8 @@
     "desc_ru": "Позволяет бить игроков и мобов сквозь блоки в пределах дистанции атаки.",
     "desc_uk": "Дозволяє бити гравців і мобів крізь блоки в межах дистанції атаки.",
     "desc_es": "Te permite golpear jugadores y mobs a través de bloques, dentro de tu alcance.",
-    "category": "Combat Modules"
+    "category": "Combat Modules",
+    "docs": "combat/GhostHand"
   },
   "hitbox": {
     "title": "Hitbox",
@@ -348,7 +495,8 @@
     "desc_ru": "Расширяет хитбоксы игроков и мобов, чтобы по ним было легче попадать.",
     "desc_uk": "Розширює хітбокси гравців і мобів, щоб по них було легше влучати.",
     "desc_es": "Ensancha la caja de impacto de jugadores y mobs para que sea más fácil golpearlos.",
-    "category": "Combat Modules"
+    "category": "Combat Modules",
+    "docs": "combat/Hitbox"
   },
   "pearlaimbot": {
     "title": "Pearl Aimbot",
@@ -357,7 +505,8 @@
     "desc_ru": "Сразу после телепорта эндер-жемчугом поворачивает взгляд к ближайшему игроку.",
     "desc_uk": "Одразу після телепорту ендер-перлиною повертає погляд до найближчого гравця.",
     "desc_es": "Justo tras teletransportarte con una perla, gira tu vista hacia el jugador más cercano.",
-    "category": "Combat Modules"
+    "category": "Combat Modules",
+    "docs": "combat/PearlAimbot"
   },
   "reach": {
     "title": "Reach",
@@ -366,16 +515,18 @@
     "desc_ru": "Позволяет бить игроков и мобов с большего расстояния, а также ломать и ставить блоки дальше.",
     "desc_uk": "Дозволяє бити гравців і мобів з більшої відстані, а також ламати й ставити блоки далі.",
     "desc_es": "Te permite golpear desde más lejos y también aumentar la distancia para minar y colocar bloques.",
-    "category": "Combat Modules"
+    "category": "Combat Modules",
+    "docs": "combat/Reach"
   },
   "refill": {
     "title": "Refill",
-    "desc_en": "Refills your hotbar with Splash Potions of Healing for NoDebuff fights. When you run out, it opens your inventory, moves healing potions into the empty hotbar slots and closes it again.",
-    "desc_ja": "NoDebuff 向けに、ホットバーへ回復のスプラッシュポーションを補充します。手持ちがなくなると、インベントリを開いて空いているホットバーのスロットに回復ポーションを移し、また閉じます。",
-    "desc_ru": "Пополняет хотбар взрывными зельями исцеления для NoDebuff-боёв.",
-    "desc_uk": "Поповнює хотбар вибуховими зіллями зцілення для NoDebuff-боїв.",
-    "desc_es": "Rellena tu barra rápida con pociones arrojadizas de curación para combates NoDebuff.",
-    "category": "Combat Modules"
+    "desc_en": "Refills your hotbar during a fight. Potion mode moves Splash Potions of Healing into empty hotbar slots (NoDebuff); Soup mode moves soups and can drop the empty bowls.",
+    "desc_ja": "戦闘中にホットバーを補充します。Potion モードは空きスロットに治癒のスプラッシュポーションを（NoDebuff 向け）、Soup モードはスープを移し、空のボウルを捨てることもできます。",
+    "desc_ru": "Пополняет хотбар во время боя: зелья исцеления (Potion) или супы (Soup).",
+    "desc_uk": "Поповнює хотбар під час бою: зілля зцілення (Potion) або супи (Soup).",
+    "desc_es": "Rellena la barra rápida durante el combate: pociones de curación (Potion) o sopas (Soup).",
+    "category": "Combat Modules",
+    "docs": "combat/Refill"
   },
   "silentaura": {
     "title": "Silent Aura",
@@ -384,7 +535,8 @@
     "desc_ru": "Поворачивает видимый серверу взгляд к ближайшему игроку и атакует, а ваша камера остаётся на месте.",
     "desc_uk": "Повертає видимий серверу погляд до найближчого гравця й атакує, а ваша камера лишається на місці.",
     "desc_es": "Gira la rotación que ve el servidor hacia el jugador más cercano y ataca, mientras tu cámara no se mueve.",
-    "category": "Combat Modules"
+    "category": "Combat Modules",
+    "docs": "combat/SilentAura"
   },
   "stickyaim": {
     "title": "Sticky Aim",
@@ -393,7 +545,8 @@
     "desc_ru": "Ненадолго «приклеивает» прицел к игроку или мобу, чтобы резкий взмах не проскочил цель.",
     "desc_uk": "Ненадовго «приклеює» приціл до гравця або моба, щоб різкий рух не проскочив ціль.",
     "desc_es": "Hace que tu mira se «pegue» un momento al jugador o mob para no pasarte del objetivo.",
-    "category": "Combat Modules"
+    "category": "Combat Modules",
+    "docs": "combat/StickyAim"
   },
   "triggerbot": {
     "title": "TriggerBot",
@@ -402,7 +555,8 @@
     "desc_ru": "Атакует за вас, пока перекрестие наведено на игрока или моба.",
     "desc_uk": "Атакує за вас, поки перехрестя наведене на гравця або моба.",
     "desc_es": "Ataca por ti mientras tu retícula está sobre un jugador o mob.",
-    "category": "Combat Modules"
+    "category": "Combat Modules",
+    "docs": "combat/TriggerBot"
   },
   "airacceleration": {
     "title": "Air Acceleration",
@@ -411,7 +565,8 @@
     "desc_ru": "Позволяет сильнее управлять движением в воздухе для быстрых стрейфов и резких поворотов.",
     "desc_uk": "Дозволяє сильніше керувати рухом у повітрі для швидких стрейфів і різких поворотів.",
     "desc_es": "Te permite controlar más el movimiento en el aire para strafes más rápidos y giros más bruscos.",
-    "category": "Movement Modules"
+    "category": "Movement Modules",
+    "docs": "movement/AirAcceleration"
   },
   "airjump": {
     "title": "Air Jump",
@@ -420,7 +575,18 @@
     "desc_ru": "Позволяет прыгать в воздухе сколько угодно раз.",
     "desc_uk": "Дозволяє стрибати в повітрі скільки завгодно разів.",
     "desc_es": "Te permite saltar en el aire tantas veces como quieras.",
-    "category": "Movement Modules"
+    "category": "Movement Modules",
+    "docs": "movement/AirJump"
+  },
+  "airstuck": {
+    "title": "Air Stuck",
+    "desc_en": "Hold a key to freeze in mid-air. Let go to fall again.",
+    "desc_ja": "キーを押している間、空中で静止します。離すとまた落ちます。",
+    "desc_ru": "Зажмите клавишу, чтобы зависнуть в воздухе.",
+    "desc_uk": "Затисніть клавішу, щоб зависнути в повітрі.",
+    "desc_es": "Mantén una tecla para quedarte quieto en el aire.",
+    "category": "Movement Modules",
+    "docs": "movement/AirStuck"
   },
   "autoblockreset": {
     "title": "Auto Block Reset",
@@ -429,7 +595,8 @@
     "desc_ru": "При отбрасывании быстро смотрит вниз, ставит блок под себя и смотрит обратно, сокращая отбрасывание.",
     "desc_uk": "Під час відкидання швидко дивиться вниз, ставить блок під себе й дивиться назад, скорочуючи відкидання.",
     "desc_es": "Al recibir retroceso mira abajo, coloca un bloque bajo ti y vuelve a mirar arriba, acortando el retroceso.",
-    "category": "Movement Modules"
+    "category": "Movement Modules",
+    "docs": "movement/AutoBlockReset"
   },
   "autojumpreset": {
     "title": "Auto JumpReset",
@@ -438,7 +605,8 @@
     "desc_ru": "Прыгает в момент получения удара — приём «jump reset», уменьшающий отбрасывание.",
     "desc_uk": "Стрибає в момент отримання удару — прийом «jump reset», що зменшує відкидання.",
     "desc_es": "Salta en el momento en que te golpean: el truco «jump reset» que reduce el retroceso.",
-    "category": "Movement Modules"
+    "category": "Movement Modules",
+    "docs": "movement/JumpReset"
   },
   "autostap": {
     "title": "Auto Stap",
@@ -447,7 +615,8 @@
     "desc_ru": "Держит дистанцию до игрока перед вами, зажимая клавишу назад (S-tap), когда он слишком близко.",
     "desc_uk": "Тримає дистанцію до гравця перед вами, затискаючи клавішу назад (S-tap), коли він надто близько.",
     "desc_es": "Mantiene la distancia con el jugador de enfrente pulsando atrás (S-tap) cuando se acerca demasiado.",
-    "category": "Movement Modules"
+    "category": "Movement Modules",
+    "docs": "movement/AutoStap"
   },
   "autostrafe": {
     "title": "Auto Strafe",
@@ -456,7 +625,8 @@
     "desc_ru": "Стрейфит влево-вправо (A/D) во время боя, чтобы в вас было труднее попасть.",
     "desc_uk": "Стрейфить ліворуч-праворуч (A/D) під час бою, щоб у вас було важче влучити.",
     "desc_es": "Hace strafe a izquierda y derecha (A/D) durante el combate para que sea más difícil golpearte.",
-    "category": "Movement Modules"
+    "category": "Movement Modules",
+    "docs": "movement/AutoStrafe"
   },
   "clutch": {
     "title": "Clutch",
@@ -465,7 +635,18 @@
     "desc_ru": "Спасает при падении в пустоту, ставя минимум блоков точно в нужный тик.",
     "desc_uk": "Рятує під час падіння в порожнечу, ставлячи мінімум блоків точно в потрібний тік.",
     "desc_es": "Te salva al caer al vacío colocando los mínimos bloques en el tick exacto.",
-    "category": "Movement Modules"
+    "category": "Movement Modules",
+    "docs": "movement/Clutch"
+  },
+  "icybridge": {
+    "title": "Icy Bridge",
+    "desc_en": "Bridges diagonally off edges for you, placing the blocks as you go. It can switch to blocks and back for you.",
+    "desc_ja": "端から斜めにブリッジしてくれます。ブロックへの持ち替えと元に戻す操作も自動でできます。",
+    "desc_ru": "Строит мост по диагонали от края за вас.",
+    "desc_uk": "Будує міст по діагоналі від краю за вас.",
+    "desc_es": "Construye puentes en diagonal desde los bordes por ti.",
+    "category": "Movement Modules",
+    "docs": "movement/IcyBridge"
   },
   "lagswitch": {
     "title": "Lag Switch",
@@ -474,7 +655,8 @@
     "desc_ru": "Замораживает игру, пока зажата клавиша, будто соединение на миг зависло.",
     "desc_uk": "Заморожує гру, поки затиснута клавіша, ніби з'єднання на мить зависло.",
     "desc_es": "Congela tu juego mientras mantienes una tecla, como si tu conexión se detuviera un momento.",
-    "category": "Movement Modules"
+    "category": "Movement Modules",
+    "docs": "movement/LagSwitch"
   },
   "nojumpdelay": {
     "title": "No Jump Delay",
@@ -483,7 +665,8 @@
     "desc_ru": "Убирает задержку между прыжками.",
     "desc_uk": "Прибирає затримку між стрибками.",
     "desc_es": "Elimina la espera entre saltos.",
-    "category": "Movement Modules"
+    "category": "Movement Modules",
+    "docs": "movement/NoJumpDelay"
   },
   "noslowdown": {
     "title": "No Slowdown",
@@ -492,7 +675,18 @@
     "desc_ru": "Сохраняет обычную скорость ходьбы при использовании предметов: еда, зелья, лук и т. д.",
     "desc_uk": "Зберігає звичайну швидкість ходьби під час використання предметів: їжа, зілля, лук тощо.",
     "desc_es": "Mantienes tu velocidad normal al usar objetos: comer, beber, tensar el arco, etc.",
-    "category": "Movement Modules"
+    "category": "Movement Modules",
+    "docs": "movement/NoSlowdown"
+  },
+  "safewalk": {
+    "title": "Safe Walk",
+    "desc_en": "Stops you from walking off edges: a movement key that would take you over a ledge is held back until that way is safe. Jumping and falling are not affected.",
+    "desc_ja": "端から落ちないようにします。段差の外へ出てしまう移動キーは、安全になるまで止められます。ジャンプ中や落下中には影響しません。",
+    "desc_ru": "Не даёт сойти с края блока.",
+    "desc_uk": "Не дає зійти з краю блоку.",
+    "desc_es": "Evita que te caigas de los bordes.",
+    "category": "Movement Modules",
+    "docs": "movement/SafeWalk"
   },
   "timer": {
     "title": "Timer",
@@ -501,7 +695,8 @@
     "desc_ru": "Ускоряет игру на вашей стороне: вы двигаетесь, падаете и действуете быстрее.",
     "desc_uk": "Прискорює гру на вашому боці: ви рухаєтеся, падаєте й дієте швидше.",
     "desc_es": "Acelera el juego de tu lado: te mueves, caes y actúas más rápido.",
-    "category": "Movement Modules"
+    "category": "Movement Modules",
+    "docs": "movement/Timer"
   },
   "togglesprint": {
     "title": "Toggle Sprint",
@@ -510,7 +705,8 @@
     "desc_ru": "Постоянный бег при движении вперёд — удерживает клавишу спринта за вас.",
     "desc_uk": "Постійний біг під час руху вперед — утримує клавішу спринту за вас.",
     "desc_es": "Te mantiene esprintando al andar hacia delante, pulsando la tecla de sprint por ti.",
-    "category": "Movement Modules"
+    "category": "Movement Modules",
+    "docs": "movement/Sprint"
   },
   "velocity": {
     "title": "Velocity",
@@ -519,7 +715,8 @@
     "desc_ru": "Изменяет получаемое отбрасывание. Три режима: уменьшить, ускорить игру до приземления или придержать отбрасывание.",
     "desc_uk": "Змінює отримуване відкидання. Три режими: зменшити, прискорити гру до приземлення або притримати відкидання.",
     "desc_es": "Cambia el retroceso que recibes. Tres modos: reducirlo, acelerar el juego hasta aterrizar o retenerlo un momento.",
-    "category": "Movement Modules"
+    "category": "Movement Modules",
+    "docs": "movement/Velocity"
   },
   "wtap": {
     "title": "W-Tap",
@@ -528,7 +725,8 @@
     "desc_ru": "При каждой атаке ненадолго отпускает клавишу вперёд, сбрасывая спринт для дополнительного отбрасывания.",
     "desc_uk": "Під час кожної атаки ненадовго відпускає клавішу вперед, скидаючи спринт для додаткового відкидання.",
     "desc_es": "Suelta un instante la tecla de avanzar en cada ataque, reiniciando el sprint para más retroceso.",
-    "category": "Movement Modules"
+    "category": "Movement Modules",
+    "docs": "movement/WTap"
   },
   "auto360": {
     "title": "Auto 360",
@@ -537,7 +735,38 @@
     "desc_ru": "Одной клавишей делает полный оборот и возвращает взгляд точно на место.",
     "desc_uk": "Однією клавішею робить повний оберт і повертає погляд точно на місце.",
     "desc_es": "Da una vuelta completa con una tecla y vuelve exactamente a donde mirabas.",
-    "category": "Utility & Settings"
+    "category": "Utility & Settings",
+    "docs": "utility/Auto360"
+  },
+  "autoarmor": {
+    "title": "Auto Armor",
+    "desc_en": "Puts on the best armor in your inventory, all pieces in one inventory opening. It can keep an Elytra on and use armor from the hotbar.",
+    "desc_ja": "インベントリ内で一番良い防具を、1回のインベントリ操作でまとめて装備します。エリトラを外さない設定や、ホットバーの防具を使う設定もあります。",
+    "desc_ru": "Надевает лучшую броню из инвентаря за одно открытие.",
+    "desc_uk": "Вдягає найкращу броню з інвентарю за одне відкриття.",
+    "desc_es": "Equipa la mejor armadura del inventario de una sola vez.",
+    "category": "Utility & Settings",
+    "docs": "utility/AutoArmor"
+  },
+  "autofish": {
+    "title": "Auto Fish",
+    "desc_en": "Fishes for you: it casts, reels in when a fish bites and casts again. It can switch to your rod and stop before the rod breaks.",
+    "desc_ja": "自動で釣りをします。竿を投げ、魚がかかったら引き上げ、また投げます。釣り竿への持ち替えや、壊れる前に止める設定もあります。",
+    "desc_ru": "Рыбачит за вас: забрасывает, подсекает при поклёвке и забрасывает снова.",
+    "desc_uk": "Рибалить за вас: закидає, підсікає при клюванні й закидає знову.",
+    "desc_es": "Pesca por ti: lanza, recoge cuando pican y vuelve a lanzar.",
+    "category": "Utility & Settings",
+    "docs": "utility/AutoFish"
+  },
+  "autotool": {
+    "title": "Auto Tool",
+    "desc_en": "Switches to the best tool for the block you are mining, then switches back.",
+    "desc_ja": "掘っているブロックに一番合ったツールに持ち替え、終わったら元に戻します。",
+    "desc_ru": "Переключается на лучший инструмент для добываемого блока.",
+    "desc_uk": "Перемикається на найкращий інструмент для блоку, який копаєте.",
+    "desc_es": "Cambia a la mejor herramienta para el bloque que minas.",
+    "category": "Utility & Settings",
+    "docs": "utility/AutoTool"
   },
   "blink": {
     "title": "Blink",
@@ -546,7 +775,18 @@
     "desc_ru": "Задерживает всё отправляемое, пока зажата клавиша; при отпускании вы будто телепортируетесь.",
     "desc_uk": "Затримує все, що надсилається, поки затиснута клавіша; після відпускання ви ніби телепортуєтеся.",
     "desc_es": "Retiene todo lo que envías mientras mantienes una tecla; al soltar parece que te teletransportas.",
-    "category": "Utility & Settings"
+    "category": "Utility & Settings",
+    "docs": "utility/Blink"
+  },
+  "cheststealer": {
+    "title": "Chest Stealer",
+    "desc_en": "Takes the item groups you choose out of a chest you open, and can close it when done.",
+    "desc_ja": "開いたチェストから、選んだ種類のアイテムを取り出します。終わったら自動で閉じることもできます。",
+    "desc_ru": "Забирает выбранные предметы из открытого сундука.",
+    "desc_uk": "Забирає вибрані предмети з відкритої скрині.",
+    "desc_es": "Saca los objetos elegidos del cofre que abras.",
+    "category": "Utility & Settings",
+    "docs": "utility/ChestStealer"
   },
   "clientsettings": {
     "title": "Client Settings",
@@ -555,7 +795,8 @@
     "desc_ru": "Внешний вид и управление GUI Torio: цвет темы, стекло, звуки, клавиша GUI и Self Destruct.",
     "desc_uk": "Зовнішній вигляд і керування GUI Torio: колір теми, скло, звуки, клавіша GUI та Self Destruct.",
     "desc_es": "Aspecto y controles de la GUI de Torio: color del tema, efecto cristal, sonidos, tecla de la GUI y Self Destruct.",
-    "category": "Utility & Settings"
+    "category": "Utility & Settings",
+    "docs": "utility/ClientSettings"
   },
   "deviceidspoofer": {
     "title": "Device ID Spoofer",
@@ -564,7 +805,8 @@
     "desc_ru": "Подменяет ID устройства на случайный, чтобы сервер не узнавал ваше устройство.",
     "desc_uk": "Підміняє ID пристрою на випадковий, щоб сервер не впізнавав ваш пристрій.",
     "desc_es": "Sustituye el ID de dispositivo por uno aleatorio para que el servidor no reconozca tu equipo.",
-    "category": "Utility & Settings"
+    "category": "Utility & Settings",
+    "docs": "utility/DeviceIDSpoofer"
   },
   "discordpresence": {
     "title": "Discord Presence",
@@ -573,7 +815,8 @@
     "desc_ru": "Показывает вашу активность в Minecraft в профиле Discord.",
     "desc_uk": "Показує вашу активність у Minecraft у профілі Discord.",
     "desc_es": "Muestra lo que haces en Minecraft en tu perfil de Discord.",
-    "category": "Utility & Settings"
+    "category": "Utility & Settings",
+    "docs": "utility/DiscordPresence"
   },
   "fakelag": {
     "title": "FakeLag",
@@ -582,7 +825,8 @@
     "desc_ru": "Делает ваше соединение лагающим для других: обновления отправляются рывками.",
     "desc_uk": "Робить ваше з'єднання лагаючим для інших: оновлення надсилаються ривками.",
     "desc_es": "Hace que tu conexión parezca con lag: tus actualizaciones se envían a ráfagas.",
-    "category": "Utility & Settings"
+    "category": "Utility & Settings",
+    "docs": "utility/FakeLag"
   },
   "fastitem": {
     "title": "Fast Item",
@@ -591,7 +835,8 @@
     "desc_ru": "Еда и зелья используются почти мгновенно.",
     "desc_uk": "Їжа та зілля використовуються майже миттєво.",
     "desc_es": "Hace que comida y pociones se usen casi al instante.",
-    "category": "Utility & Settings"
+    "category": "Utility & Settings",
+    "docs": "utility/FastItem"
   },
   "ingameoverlay": {
     "title": "Ingame Overlay",
@@ -600,7 +845,18 @@
     "desc_ru": "Показывает GUI Torio внутри игры поверх Minecraft.",
     "desc_uk": "Показує GUI Torio всередині гри поверх Minecraft.",
     "desc_es": "Muestra la GUI de Torio dentro del juego, encima de Minecraft.",
-    "category": "Utility & Settings"
+    "category": "Utility & Settings",
+    "docs": "utility/IngameOverlay"
+  },
+  "inventorysorter": {
+    "title": "Inventory Sorter",
+    "desc_en": "Sorts your hotbar and inventory when you open it, putting the item type you chose in each hotbar slot. It can also drop junk.",
+    "desc_ja": "インベントリを開いたときにホットバーとインベントリを整理し、各スロットに決めた種類のアイテムを置きます。不要なアイテムを捨てることもできます。",
+    "desc_ru": "Сортирует хотбар и инвентарь при открытии и может выбрасывать мусор.",
+    "desc_uk": "Сортує хотбар та інвентар під час відкриття й може викидати сміття.",
+    "desc_es": "Ordena la barra rápida y el inventario al abrirlo, y puede tirar basura.",
+    "category": "Utility & Settings",
+    "docs": "utility/InventorySorter"
   },
   "mediaoverlay": {
     "title": "Media Overlay",
@@ -609,7 +865,8 @@
     "desc_ru": "Мини-плеер на экране с текущей музыкой ПК (Spotify, браузер и др.), обложкой и управлением.",
     "desc_uk": "Мініплеєр на екрані з поточною музикою ПК (Spotify, браузер тощо), обкладинкою та керуванням.",
     "desc_es": "Un pequeño reproductor en pantalla con lo que suena en tu PC (Spotify, navegador...), carátula y controles.",
-    "category": "Utility & Settings"
+    "category": "Utility & Settings",
+    "docs": "utility/MediaOverlay"
   },
   "oreminer": {
     "title": "Ore Miner",
@@ -618,7 +875,8 @@
     "desc_ru": "Одной клавишей добывает ближайшую руду выбранного типа и возвращает взгляд и слот.",
     "desc_uk": "Однією клавішею видобуває найближчу руду обраного типу й повертає погляд і слот.",
     "desc_es": "Mina con una tecla la mena más cercana del tipo elegido y restaura tu vista y ranura.",
-    "category": "Utility & Settings"
+    "category": "Utility & Settings",
+    "docs": "utility/OreMiner"
   },
   "processdisguise": {
     "title": "Process Disguise",
@@ -627,7 +885,8 @@
     "desc_ru": "Запускает клиент под именем svchost.exe, чтобы он не выделялся в Диспетчере задач.",
     "desc_uk": "Запускає клієнт під іменем svchost.exe, щоб він не виділявся в Диспетчері завдань.",
     "desc_es": "Ejecuta el cliente con el nombre svchost.exe para que no destaque en el Administrador de tareas.",
-    "category": "Utility & Settings"
+    "category": "Utility & Settings",
+    "docs": "utility/ProcessDisguise"
   },
   "reachdisplayspoof": {
     "title": "ReachDisplay Spoof",
@@ -636,7 +895,8 @@
     "desc_ru": "Для игроков с Flarial/Oderso: ограничивает их Reach Display ванильным значением.",
     "desc_uk": "Для гравців із Flarial/Oderso: обмежує їхній Reach Display ванільним значенням.",
     "desc_es": "Para quienes usan Flarial u Oderso: limita su Reach Display para que nunca supere el valor vanilla.",
-    "category": "Utility & Settings"
+    "category": "Utility & Settings",
+    "docs": "utility/ReachDisplaySpoof"
   },
   "selfdestruct": {
     "title": "Self Destruct",
@@ -645,7 +905,8 @@
     "desc_ru": "Удаляет все следы Torio из игры, закрывает клиент и удаляет его файлы.",
     "desc_uk": "Видаляє всі сліди Torio з гри, закриває клієнт і видаляє його файли.",
     "desc_es": "Elimina todo rastro de Torio del juego, cierra el cliente y borra sus archivos.",
-    "category": "Utility & Settings"
+    "category": "Utility & Settings",
+    "docs": "utility/SelfDestruct"
   },
   "streamhide": {
     "title": "Stream Hide",
@@ -654,7 +915,8 @@
     "desc_ru": "Скрывает все окна и оверлеи Torio от захвата экрана.",
     "desc_uk": "Приховує всі вікна та оверлеї Torio від захоплення екрана.",
     "desc_es": "Oculta todas las ventanas y superposiciones de Torio de la captura de pantalla.",
-    "category": "Utility & Settings"
+    "category": "Utility & Settings",
+    "docs": "utility/StreamProtect"
   },
   "systemtray": {
     "title": "System Tray",
@@ -663,7 +925,8 @@
     "desc_ru": "Добавляет значок Torio в системный трей, чтобы открыть или закрыть клиент, даже если окно скрыто.",
     "desc_uk": "Додає значок Torio в системний трей, щоб відкрити або закрити клієнт, навіть якщо вікно приховано.",
     "desc_es": "Pone un icono de Torio en la bandeja del sistema para reabrir o cerrar el cliente aunque la ventana esté oculta.",
-    "category": "Utility & Settings"
+    "category": "Utility & Settings",
+    "docs": "utility/SystemTray"
   },
   "togglesounds": {
     "title": "Toggle Sounds",
@@ -672,6 +935,47 @@
     "desc_ru": "Проигрывает звук при включении/выключении модуля.",
     "desc_uk": "Відтворює звук під час увімкнення/вимкнення модуля.",
     "desc_es": "Reproduce un sonido al activar o desactivar un módulo.",
-    "category": "Utility & Settings"
+    "category": "Utility & Settings",
+    "docs": "utility/ToggleSounds"
+  },
+  "cosmetics": {
+    "title": "Cosmetics",
+    "desc_en": "Cosmetics for your character: animated capes, hats, back items (wings, jetpack, tail), pets and effects such as footprints and a magic circle. Picked in the client's Cosmetics tab; you see them in third person.",
+    "desc_ja": "キャラクター用のコスメです。アニメーション付きマント、帽子、背中アイテム（羽・ジェットパック・しっぽ）、ペット、足あとや魔法陣などのエフェクトがあります。クライアントの Cosmetics タブで選び、三人称視点で見られます。",
+    "desc_ru": "Косметика для персонажа: анимированные плащи, шапки, крылья, питомцы и эффекты. Выбирается во вкладке Cosmetics.",
+    "desc_uk": "Косметика для персонажа: анімовані плащі, шапки, крила, улюбленці та ефекти. Обирається у вкладці Cosmetics.",
+    "desc_es": "Cosméticos para tu personaje: capas animadas, sombreros, alas, mascotas y efectos. Se eligen en la pestaña Cosmetics.",
+    "category": "Cosmetics",
+    "docs": "start/Cosmetics"
+  },
+  "hitparticles": {
+    "title": "Hit Particles",
+    "desc_en": "Adds a burst of particles where you hit a player or mob.",
+    "desc_ja": "プレイヤーやモブを攻撃した場所に、パーティクルを飛び散らせます。",
+    "desc_ru": "Добавляет вспышку частиц в месте удара по игроку или мобу.",
+    "desc_uk": "Додає спалах частинок у місці удару по гравцю або мобу.",
+    "desc_es": "Añade una explosión de partículas donde golpeas a un jugador o mob.",
+    "category": "Cosmetics",
+    "docs": "visual/HitParticles"
+  },
+  "jumpcircle": {
+    "title": "Jump Circle",
+    "desc_en": "Draws an expanding ring on the ground every time you jump, optionally in rainbow colours.",
+    "desc_ja": "ジャンプするたびに地面へ広がるリングを描きます。虹色にもできます。",
+    "desc_ru": "Рисует расходящееся кольцо на земле при каждом прыжке.",
+    "desc_uk": "Малює кільце, що розходиться по землі, при кожному стрибку.",
+    "desc_es": "Dibuja un anillo que se expande en el suelo cada vez que saltas.",
+    "category": "Cosmetics",
+    "docs": "visual/JumpCircle"
+  },
+  "playertrail": {
+    "title": "Player Trail",
+    "desc_en": "Leaves a trail behind your character as you move. You see it in third person.",
+    "desc_ja": "動いた跡を、キャラクターの後ろに軌跡として残します。三人称視点で見えます。",
+    "desc_ru": "Оставляет след за персонажем при движении (видно от третьего лица).",
+    "desc_uk": "Залишає слід за персонажем під час руху (видно від третьої особи).",
+    "desc_es": "Deja una estela detrás de tu personaje al moverte (visible en tercera persona).",
+    "category": "Cosmetics",
+    "docs": "visual/PlayerTrail"
   }
 }

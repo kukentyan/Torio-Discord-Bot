@@ -6,15 +6,27 @@
     "cat_combat": "Боевые модули (Combat)",
     "cat_movement": "Модули движения (Movement)",
     "cat_utility": "Утилиты и Настройки (Utility)",
+    "cat_cosmetic": "Косметика (Cosmetics)",
     "cat_select_ph": "Выберите категорию модулей...",
     "mod_select_ph": "Выберите модуль для подробностей...",
     "available_mods": "**Доступные модули:**",
-    "select_below": "Выберите модуль из выпадающего списка ниже для подробностей."
+    "select_below": "Выберите модуль из выпадающего списка ниже для подробностей.",
+    "docs_button": "Открыть в документации"
   },
   "website": {
     "title": "Torio Client — Официальный сайт",
     "description": "Перейдите по ссылке ниже, чтобы посетить официальный сайт Torio Client.",
     "button": "Посетить сайт"
+  },
+  "shop": {
+    "title": "Torio Client — Магазин",
+    "description": "Перейдите в официальный магазин по ссылке ниже.",
+    "button": "Открыть магазин"
+  },
+  "docs": {
+    "title": "Torio Client — Документация",
+    "description": "Руководства, установка и описание модулей Torio Client.",
+    "button": "Открыть документацию"
   },
   "rules": {
     "title": "Сервер Torio Client — Официальные правила",
@@ -25,12 +37,24 @@
   },
   "download": {
     "title": "Download Torio Client",
-    "description": "Нажмите на ссылку ниже, чтобы скачать последний релиз Torio Client."
+    "description": "Нажмите на ссылку ниже, чтобы скачать последний релиз Torio Client.",
+    "latest": "Последняя версия",
+    "all_releases": "Все релизы",
+    "button": "Скачать"
   },
   "version": {
     "title": "Torio Client — Информация о версиях",
     "description": "Вот поддерживаемые версии Minecraft Bedrock для Torio Client.",
-    "field": "Поддерживаемые версии Bedrock"
+    "field": "Поддерживаемые версии Bedrock",
+    "client_field": "Последняя версия клиента"
+  },
+  "changelog": {
+    "title": "Torio Client — Список изменений",
+    "prev": "Назад",
+    "next": "Далее",
+    "github_button": "Открыть на GitHub",
+    "unavailable": "Не удалось подключиться к GitHub. Попробуйте позже.",
+    "not_found": "Релиз `{version}` не найден."
   },
   "boosters": {
     "title": "Server Boosters",

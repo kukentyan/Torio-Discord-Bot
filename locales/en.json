@@ -6,15 +6,27 @@
     "cat_combat": "Combat Modules",
     "cat_movement": "Movement Modules",
     "cat_utility": "Utility & Settings",
+    "cat_cosmetic": "Cosmetics",
     "cat_select_ph": "Select a module category...",
     "mod_select_ph": "Select a module in this category...",
     "available_mods": "**Available Modules:**",
-    "select_below": "Select a module from the dropdown below for details."
+    "select_below": "Select a module from the dropdown below for details.",
+    "docs_button": "View in Docs"
   },
   "website": {
     "title": "Torio Client — Official Website",
     "description": "Click the link below to visit the official Torio Client website.",
     "button": "Visit Website"
+  },
+  "shop": {
+    "title": "Torio Client — Shop",
+    "description": "Visit the official shop from the link below.",
+    "button": "Open Shop"
+  },
+  "docs": {
+    "title": "Torio Client — Documentation",
+    "description": "Guides, setup and module documentation for Torio Client.",
+    "button": "Open Docs"
   },
   "rules": {
     "title": "Torio Client Server — Official Rules",
@@ -25,12 +37,24 @@
   },
   "download": {
     "title": "Download Torio Client",
-    "description": "Click the link below to download the latest release of the Torio Client."
+    "description": "Click the link below to download the latest release of the Torio Client.",
+    "latest": "Latest Version",
+    "all_releases": "All Releases",
+    "button": "Download"
   },
   "version": {
     "title": "Torio Client — Version Information",
     "description": "Here are the supported Minecraft versions for the Torio Client.",
-    "field": "Supported Bedrock Versions"
+    "field": "Supported Bedrock Versions",
+    "client_field": "Latest Client Version"
+  },
+  "changelog": {
+    "title": "Torio Client — Changelog",
+    "prev": "Previous",
+    "next": "Next",
+    "github_button": "View on GitHub",
+    "unavailable": "Could not reach GitHub. Please try again later.",
+    "not_found": "Release `{version}` not found."
   },
   "boosters": {
     "title": "Server Boosters",

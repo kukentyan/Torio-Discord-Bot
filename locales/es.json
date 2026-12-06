@@ -6,15 +6,27 @@
     "cat_combat": "Módulos de Combate (Combat)",
     "cat_movement": "Módulos de Movimiento (Movement)",
     "cat_utility": "Utilidad y Ajustes (Utility)",
+    "cat_cosmetic": "Cosméticos (Cosmetics)",
     "cat_select_ph": "Selecciona una categoría de módulos...",
     "mod_select_ph": "Selecciona un módulo para ver detalles...",
     "available_mods": "**Módulos Disponibles:**",
-    "select_below": "Selecciona un módulo en el menú desplegable para más detalles."
+    "select_below": "Selecciona un módulo en el menú desplegable para más detalles.",
+    "docs_button": "Ver en la documentación"
   },
   "website": {
     "title": "Torio Client — Sitio Web Oficial",
     "description": "Haz clic en el enlace de abajo para visitar el sitio web oficial de Torio Client.",
     "button": "Visitar Sitio Web"
+  },
+  "shop": {
+    "title": "Torio Client — Tienda",
+    "description": "Visita la tienda oficial desde el enlace de abajo.",
+    "button": "Abrir tienda"
+  },
+  "docs": {
+    "title": "Torio Client — Documentación",
+    "description": "Guías, instalación y documentación de módulos de Torio Client.",
+    "button": "Abrir documentación"
   },
   "rules": {
     "title": "Servidor de Torio Client — Reglas Oficiales",
@@ -25,12 +37,24 @@
   },
   "download": {
     "title": "Descargar Torio Client",
-    "description": "Haz clic en el enlace de abajo para descargar la última versión de Torio Client."
+    "description": "Haz clic en el enlace de abajo para descargar la última versión de Torio Client.",
+    "latest": "Última versión",
+    "all_releases": "Todas las versiones",
+    "button": "Descargar"
   },
   "version": {
     "title": "Torio Client — Información de Versiones",
     "description": "Aquí están las versiones de Minecraft Bedrock compatibles con Torio Client.",
-    "field": "Versiones Compatibles de Bedrock"
+    "field": "Versiones Compatibles de Bedrock",
+    "client_field": "Última versión del cliente"
+  },
+  "changelog": {
+    "title": "Torio Client — Novedades",
+    "prev": "Anterior",
+    "next": "Siguiente",
+    "github_button": "Ver en GitHub",
+    "unavailable": "No se pudo conectar con GitHub. Inténtalo más tarde.",
+    "not_found": "No se encontró la versión `{version}`."
   },
   "boosters": {
     "title": "Server Boosters",

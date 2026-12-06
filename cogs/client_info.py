@@ -4,17 +4,22 @@ import discord
 from discord import app_commands
 from discord.ext import commands
 from utils.i18n import get_user_locale, get_text, get_modules
+from utils.github_info import (
+    DOCS_URL, RELEASES_URL, get_latest_release, get_releases, get_supported_versions,
+)
 
 GUILD_ID = os.getenv("GUILD_ID")
 TORIOLOGO = os.getenv("TORIOLOGO", "")
 
-# Keep in sync with MinecraftVersionDetector.SupportedVersions in the client
-SUPPORTED_VERSIONS = [
-    "26.30", "26.31", "26.32", "26.33",
-    "26.40", "26.42", "26.44", "26.45",
-    "26.50", "26.51", "26.52",
-    "26.60",
+# (category value in modules.json, locale key for its label, examples shown in the category menu)
+CATEGORY_INFO = [
+    ("Visual Modules", "cat_visual", "ESP, NameTag, Minimap, Trajectories, Target HUD, etc."),
+    ("Combat Modules", "cat_combat", "Reach, Auto Clicker, Silent Aura, Bow Aimbot, etc."),
+    ("Movement Modules", "cat_movement", "Velocity, Clutch, Icy Bridge, Safe Walk, etc."),
+    ("Utility & Settings", "cat_utility", "Client Settings, Auto Armor, Chest Stealer, Auto Fish, etc."),
+    ("Cosmetics", "cat_cosmetic", "Capes, Hats, Pets, Jump Circle, Player Trail, etc."),
 ]
+CATEGORIES = [c for c, _, _ in CATEGORY_INFO]
 
 
 # Discord allows at most 25 options per select menu
@@ -23,6 +28,34 @@ SELECT_LIMIT = 25
 
 def category_keys(category):
     return [key for key, info in get_modules().items() if info["category"] == category]
+
+
+def docs_url(info: dict, locale: str) -> str | None:
+    """The module's page on torioghost.net/docs ("docs": "<category>/<page id>" in modules.json)."""
+    path = info.get("docs")
+    if not path:
+        return None
+    category, page = path.split("/", 1)
+    url = f"{DOCS_URL}?category={category}&module={page}"
+    return url + "&lang=ja" if locale == "ja" else url
+
+
+def docs_button(info: dict, locale: str, row: int | None = None) -> discord.ui.Button | None:
+    url = docs_url(info, locale)
+    if not url:
+        return None
+    label = get_text("features", locale).get("docs_button", "View in Docs")
+    return discord.ui.Button(label=label, url=url, style=discord.ButtonStyle.link, emoji="📖", row=row)
+
+
+def module_embed(info: dict, locale: str, footer: str) -> discord.Embed:
+    embed = discord.Embed(
+        title=info["title"],
+        description=info.get(f"desc_{locale}", info["desc_en"]),
+        color=0x5865F2
+    )
+    embed.set_footer(text=footer)
+    return embed
 
 
 class CategoryModuleSelect(discord.ui.Select):
@@ -50,19 +83,17 @@ class CategoryModuleSelect(discord.ui.Select):
         super().__init__(placeholder=ph, options=options, row=row)
 
     async def callback(self, interaction: discord.Interaction):
-        selected = self.values[0]
-        modules = get_modules()
-        info = modules[selected]
+        info = get_modules()[self.values[0]]
         locale = get_user_locale(interaction)
+        embed = module_embed(info, locale, info["category"])
 
-        desc = info.get(f"desc_{locale}", info["desc_en"])
-
-        embed = discord.Embed(
-            title=info["title"],
-            description=desc,
-            color=0x5865F2
-        )
-        embed.set_footer(text=info["category"])
+        # One Docs button at the bottom, for the module shown now.
+        for item in list(self.view.children):
+            if isinstance(item, discord.ui.Button) and item.url:
+                self.view.remove_item(item)
+        button = docs_button(info, locale, row=4)
+        if button:
+            self.view.add_item(button)
 
         await interaction.response.edit_message(embed=embed, view=self.view)
 
@@ -72,26 +103,8 @@ class CategorySelect(discord.ui.Select):
         self.user_locale = locale
         t = get_text("features", locale)
         options = [
-            discord.SelectOption(
-                label=t.get("cat_visual", "Visual Modules"),
-                description="ESP, NameTag, Chams, Radar, Zoom, etc.",
-                value="Visual Modules"
-            ),
-            discord.SelectOption(
-                label=t.get("cat_combat", "Combat Modules"),
-                description="Reach, Auto Clicker, Silent Aura, Auto Crystal, etc.",
-                value="Combat Modules"
-            ),
-            discord.SelectOption(
-                label=t.get("cat_movement", "Movement Modules"),
-                description="Velocity, Clutch, W-Tap, Timer, etc.",
-                value="Movement Modules"
-            ),
-            discord.SelectOption(
-                label=t.get("cat_utility", "Utility & Settings"),
-                description="Client Settings, Blink, Ore Miner, Self Destruct, etc.",
-                value="Utility & Settings"
-            ),
+            discord.SelectOption(label=t.get(key, category), description=examples, value=category)
+            for category, key, examples in CATEGORY_INFO
         ]
         super().__init__(placeholder=t.get("cat_select_ph", "Select a category..."), options=options, row=0)
 
@@ -162,12 +175,134 @@ class FeatureView(discord.ui.View):
         return True
 
 
-CATEGORIES = [
-    "Visual Modules",
-    "Combat Modules",
-    "Movement Modules",
-    "Utility & Settings",
-]
+CHANGELOG_PAGE_CHARS = 3800  # embed description limit is 4096
+
+
+def format_release_body(body: str) -> str:
+    """GitHub markdown -> Discord: headings become bold lines, bullets become •."""
+    lines = []
+    for line in body.split("\n"):
+        stripped = line.strip()
+        if stripped.startswith("#"):
+            text = stripped.lstrip("#").strip()
+            line = f"\n__**{text}**__" if stripped.startswith("## ") else f"\n**{text}**"
+        elif stripped.startswith(("* ", "- ")):
+            line = "• " + stripped[2:]
+        lines.append(line)
+    text = "\n".join(lines)
+    while "\n\n\n" in text:
+        text = text.replace("\n\n\n", "\n\n")
+    return text.strip()
+
+
+def split_pages(text: str, limit: int = CHANGELOG_PAGE_CHARS) -> list[str]:
+    """Splits at section starts (bold heading lines), then at lines, so a page never cuts a line in half."""
+    blocks, current = [], []
+    for line in text.split("\n"):
+        if line.startswith("**") and line.endswith("**") and current:
+            blocks.append("\n".join(current))
+            current = []
+        current.append(line)
+    if current:
+        blocks.append("\n".join(current))
+
+    pages, page = [], ""
+    for block in blocks:
+        parts = [block] if len(block) <= limit else block.split("\n")
+        for part in parts:
+            part = part[:limit]
+            if page and len(page) + len(part) + 1 > limit:
+                pages.append(page.strip())
+                page = ""
+            page += part + "\n"
+    if page.strip():
+        pages.append(page.strip())
+    return pages or ["-"]
+
+
+class ChangelogView(discord.ui.View):
+    def __init__(self, author_id: int, release: dict, pages: list[str], locale: str):
+        super().__init__(timeout=300)
+        self.author_id = author_id
+        self.release = release
+        self.pages = pages
+        self.locale = locale
+        self.index = 0
+        self.message: discord.Message | None = None
+        t = get_text("changelog", locale)
+        self.prev_button.label = t.get("prev", "Previous")
+        self.next_button.label = t.get("next", "Next")
+        self.add_item(discord.ui.Button(
+            label=t.get("github_button", "View on GitHub"), url=release["url"], style=discord.ButtonStyle.link
+        ))
+        self._update_buttons()
+
+    def embed(self) -> discord.Embed:
+        t = get_text("changelog", self.locale)
+        rel = self.release
+        embed = discord.Embed(
+            title=f"{t.get('title', 'Torio Client — Changelog')} {rel['tag']}",
+            url=rel["url"],
+            description=self.pages[self.index],
+            color=0x5865F2
+        )
+        footer = f"{self.index + 1}/{len(self.pages)}"
+        if rel.get("published"):
+            footer += f" • {rel['published'][:10]}"
+        if rel.get("prerelease"):
+            footer += " • Pre-release"
+        embed.set_footer(text=footer)
+        return embed
+
+    def _update_buttons(self):
+        self.prev_button.disabled = self.index == 0
+        self.next_button.disabled = self.index >= len(self.pages) - 1
+        if len(self.pages) == 1:
+            self.remove_item(self.prev_button)
+            self.remove_item(self.next_button)
+
+    async def interaction_check(self, interaction: discord.Interaction) -> bool:
+        if interaction.user.id != self.author_id:
+            gen_t = get_text("general", get_user_locale(interaction))
+            await interaction.response.send_message(
+                gen_t.get("menu_author_only", "This menu can only be used by the person who ran the command."),
+                ephemeral=True
+            )
+            return False
+        return True
+
+    @discord.ui.button(label="Previous", style=discord.ButtonStyle.secondary)
+    async def prev_button(self, interaction: discord.Interaction, button: discord.ui.Button):
+        self.index = max(0, self.index - 1)
+        self._update_buttons()
+        await interaction.response.edit_message(embed=self.embed(), view=self)
+
+    @discord.ui.button(label="Next", style=discord.ButtonStyle.secondary)
+    async def next_button(self, interaction: discord.Interaction, button: discord.ui.Button):
+        self.index = min(len(self.pages) - 1, self.index + 1)
+        self._update_buttons()
+        await interaction.response.edit_message(embed=self.embed(), view=self)
+
+    async def on_timeout(self):
+        for item in self.children:
+            if not (isinstance(item, discord.ui.Button) and item.url):
+                item.disabled = True
+        if self.message:
+            try:
+                await self.message.edit(view=self)
+            except discord.HTTPException:
+                pass
+
+
+async def release_autocomplete(
+    interaction: discord.Interaction,
+    current: str,
+) -> list[app_commands.Choice[str]]:
+    releases = await get_releases()
+    return [
+        app_commands.Choice(name=r["tag"], value=r["tag"])
+        for r in releases if current.lower() in r["tag"].lower()
+    ][:25]
 
 
 async def feature_autocomplete(
@@ -207,11 +342,6 @@ class ClientInfoCog(commands.Cog):
         t = get_text("features", locale)
         modules = get_modules()
 
-        visual_list = [m["title"].replace("*", "") for m in modules.values() if m["category"] == "Visual Modules"]
-        combat_list = [m["title"].replace("*", "") for m in modules.values() if m["category"] == "Combat Modules"]
-        movement_list = [m["title"].replace("*", "") for m in modules.values() if m["category"] == "Movement Modules"]
-        utility_list = [m["title"].replace("*", "") for m in modules.values() if m["category"] == "Utility & Settings"]
-
         total_count = len(modules)
         desc_text = t.get("description", "")
         if desc_text:
@@ -225,15 +355,13 @@ class ClientInfoCog(commands.Cog):
             color=0x5865F2
         )
 
-        visual_header = f"{t.get('cat_visual', 'Visual Modules')} ({len(visual_list)})"
-        combat_header = f"{t.get('cat_combat', 'Combat Modules')} ({len(combat_list)})"
-        movement_header = f"{t.get('cat_movement', 'Movement Modules')} ({len(movement_list)})"
-        utility_header = f"{t.get('cat_utility', 'Utility & Settings')} ({len(utility_list)})"
-
-        embed.add_field(name=visual_header, value=", ".join(visual_list), inline=False)
-        embed.add_field(name=combat_header, value=", ".join(combat_list), inline=False)
-        embed.add_field(name=movement_header, value=", ".join(movement_list), inline=False)
-        embed.add_field(name=utility_header, value=", ".join(utility_list), inline=False)
+        for category, key, _ in CATEGORY_INFO:
+            titles = [m["title"].replace("*", "") for m in modules.values() if m["category"] == category]
+            embed.add_field(
+                name=f"{t.get(key, category)} ({len(titles)})",
+                value=", ".join(titles)[:1024],
+                inline=False
+            )
         embed.set_footer(text=f"Torio Client • {total_count} Modules Available")
 
         await ctx.send(embed=embed, view=FeatureView(ctx.author.id, locale=locale))
@@ -244,12 +372,7 @@ class ClientInfoCog(commands.Cog):
         category="The module category to choose from",
         module="The module to view details for"
     )
-    @app_commands.choices(category=[
-        app_commands.Choice(name="Visual Modules", value="Visual Modules"),
-        app_commands.Choice(name="Combat Modules", value="Combat Modules"),
-        app_commands.Choice(name="Movement Modules", value="Movement Modules"),
-        app_commands.Choice(name="Utility & Settings", value="Utility & Settings"),
-    ])
+    @app_commands.choices(category=[app_commands.Choice(name=c, value=c) for c in CATEGORIES])
     @app_commands.autocomplete(module=feature_autocomplete)
     async def feature(self, ctx: commands.Context, category: str, module: str):
         locale = get_user_locale(ctx)
@@ -274,21 +397,24 @@ class ClientInfoCog(commands.Cog):
             await ctx.send(not_found_msg, ephemeral=True)
             return
 
-        desc = info.get(f"desc_{locale}", info["desc_en"])
-
-        embed = discord.Embed(
-            title=info["title"],
-            description=desc,
-            color=0x5865F2
-        )
-        embed.set_footer(text=f"{info['category']} • Total {len(modules)} Modules")
-        await ctx.send(embed=embed)
+        embed = module_embed(info, locale, f"{info['category']} • Total {len(modules)} Modules")
+        button = docs_button(info, locale)
+        if button:
+            view = discord.ui.View()
+            view.add_item(button)
+            await ctx.send(embed=embed, view=view)
+        else:
+            await ctx.send(embed=embed)
 
     @commands.hybrid_command(name="download", description="Get the download link for the Torio Client")
     @app_commands.guilds(discord.Object(id=GUILD_ID))
     async def download(self, ctx: commands.Context):
+        if ctx.interaction and not ctx.interaction.response.is_done():
+            await ctx.defer()
+
         locale = get_user_locale(ctx)
         t = get_text("download", locale)
+        rel = await get_latest_release()
 
         title = f"{t.get('title', 'Download Torio Client')} {TORIOLOGO}".strip()
         embed = discord.Embed(
@@ -297,18 +423,34 @@ class ClientInfoCog(commands.Cog):
             color=0x5865F2
         )
         embed.add_field(
+            name=t.get("latest", "Latest Version"),
+            value=f"**[{rel['tag']}]({rel['url']})**",
+            inline=False
+        )
+        embed.add_field(
             name="GitHub Releases",
-            value="**[Download Here](https://github.com/Uncle-Awrt/Torio-Client/releases)**",
+            value=f"**[{t.get('all_releases', 'All Releases')}]({RELEASES_URL})**",
             inline=False
         )
 
-        await ctx.send(embed=embed)
+        view = discord.ui.View()
+        view.add_item(discord.ui.Button(
+            label=f"{t.get('button', 'Download')} {rel['tag']}",
+            url=rel["exe"] or rel["url"],
+            style=discord.ButtonStyle.link
+        ))
+        await ctx.send(embed=embed, view=view)
 
     @commands.hybrid_command(name="version", description="Look at what version of Minecraft Torio Client Supports")
     @app_commands.guilds(discord.Object(id=GUILD_ID))
     async def version(self, ctx: commands.Context):
+        if ctx.interaction and not ctx.interaction.response.is_done():
+            await ctx.defer()
+
         locale = get_user_locale(ctx)
         t = get_text("version", locale)
+        rel = await get_latest_release()
+        supported = await get_supported_versions()
 
         embed = discord.Embed(
             title=t.get("title", "Torio Client — Version Information"),
@@ -317,11 +459,48 @@ class ClientInfoCog(commands.Cog):
         )
         embed.add_field(
             name=t.get("field", "Supported Bedrock Versions"),
-            value=", ".join(SUPPORTED_VERSIONS),
+            value=f"**{supported}**",
             inline=False
         )
+        embed.add_field(
+            name=t.get("client_field", "Latest Client Version"),
+            value=f"**[{rel['tag']}]({rel['url']})**",
+            inline=False
+        )
+        embed.set_footer(text="Source: github.com/Uncle-Awrt/Torio-Client")
 
         await ctx.send(embed=embed)
+
+    @commands.hybrid_command(name="changelog", description="Show what changed in the latest Torio Client release")
+    @app_commands.guilds(discord.Object(id=GUILD_ID))
+    @app_commands.describe(version="Release to show (default: the latest)")
+    @app_commands.autocomplete(version=release_autocomplete)
+    async def changelog(self, ctx: commands.Context, version: str | None = None):
+        if ctx.interaction and not ctx.interaction.response.is_done():
+            await ctx.defer()
+
+        locale = get_user_locale(ctx)
+        t = get_text("changelog", locale)
+        releases = await get_releases()
+
+        if not releases:
+            await ctx.send(t.get("unavailable", "Could not reach GitHub. Please try again later."), ephemeral=True)
+            return
+
+        release = releases[0]
+        if version:
+            wanted = version.strip().lower().lstrip("v")
+            release = next((r for r in releases if r["tag"].lower().lstrip("v") == wanted), None)
+            if release is None:
+                await ctx.send(
+                    t.get("not_found", "Release `{version}` not found.").format(version=version),
+                    ephemeral=True
+                )
+                return
+
+        pages = split_pages(format_release_body(release["body"] or "-"))
+        view = ChangelogView(ctx.author.id, release, pages, locale)
+        view.message = await ctx.send(embed=view.embed(), view=view)
 
 
 async def setup(bot: commands.Bot):

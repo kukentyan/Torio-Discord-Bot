@@ -6,15 +6,27 @@
     "cat_combat": "Бойові модули (Combat)",
     "cat_movement": "Модулі руху (Movement)",
     "cat_utility": "Утиліти та Налаштування (Utility)",
+    "cat_cosmetic": "Косметика (Cosmetics)",
     "cat_select_ph": "Оберіть категорію модулів...",
     "mod_select_ph": "Оберіть модуль для деталей...",
     "available_mods": "**Доступні модулі:**",
-    "select_below": "Оберіть модуль із випадного списку нижче для деталей."
+    "select_below": "Оберіть модуль із випадного списку нижче для деталей.",
+    "docs_button": "Відкрити в документації"
   },
   "website": {
     "title": "Torio Client — Офіційний сайт",
     "description": "Перейдіть за посиланням нижче, щоб відвідати офіційний сайт Torio Client.",
     "button": "Відвідати сайт"
+  },
+  "shop": {
+    "title": "Torio Client — Магазин",
+    "description": "Перейдіть до офіційного магазину за посиланням нижче.",
+    "button": "Відкрити магазин"
+  },
+  "docs": {
+    "title": "Torio Client — Документація",
+    "description": "Посібники, встановлення та опис модулів Torio Client.",
+    "button": "Відкрити документацію"
   },
   "rules": {
     "title": "Сервер Torio Client — Офіційні правила",
@@ -25,12 +37,24 @@
   },
   "download": {
     "title": "Завантажити Torio Client",
-    "description": "Натисніть на посилання нижче, щоб завантажити останній реліз Torio Client."
+    "description": "Натисніть на посилання нижче, щоб завантажити останній реліз Torio Client.",
+    "latest": "Остання версія",
+    "all_releases": "Усі релізи",
+    "button": "Завантажити"
   },
   "version": {
     "title": "Torio Client — Інформація про версії",
     "description": "Ось підтримувані версії Minecraft Bedrock для Torio Client.",
-    "field": "Підтримувані версії Bedrock"
+    "field": "Підтримувані версії Bedrock",
+    "client_field": "Остання версія клієнта"
+  },
+  "changelog": {
+    "title": "Torio Client — Список змін",
+    "prev": "Назад",
+    "next": "Далі",
+    "github_button": "Відкрити на GitHub",
+    "unavailable": "Не вдалося підключитися до GitHub. Спробуйте пізніше.",
+    "not_found": "Реліз `{version}` не знайдено."
   },
   "boosters": {
     "title": "Server Boosters",
